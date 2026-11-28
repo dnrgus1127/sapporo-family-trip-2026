@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" role="img" aria-labelledby="title desc">
+  <title id="title">12월 2일 오도리역 난보쿠선 한국어 시간표</title>
+  <desc id="desc">마코마나이 방면 평일 오도리역 출발 8시 18분, 22분, 26분. 8시 22분 탑승 계획. 마코마나이까지 역간 16분.</desc>
+  <rect width="720" height="620" fill="#fff"/>
+  <g font-family="Apple SD Gothic Neo, Noto Sans KR, sans-serif" fill="#16191b">
+    <text x="36" y="50" font-size="22" font-weight="700">12월 2일 수요일 · 지하철</text>
+    <text x="36" y="90" font-size="34" font-weight="800">오도리 → 마코마나이</text>
+    <text x="36" y="124" font-size="18">난보쿠선 · 오도리 N07 → 마코마나이 N16 · 환승 없음</text>
+    <line x1="36" x2="684" y1="151" y2="151" stroke="#222" stroke-width="2"/>
+    <text x="36" y="185" font-size="19" font-weight="700">평일 오도리역 출발</text>
+    <text x="494" y="185" font-size="17">마코마나이 방면</text>
+    <rect x="36" y="205" width="648" height="76" fill="#f1f3f4"/>
+    <text x="60" y="254" font-size="27" font-weight="700">08:18</text>
+    <text x="264" y="254" font-size="18">앞 열차</text>
+    <text x="527" y="254" font-size="19">08:34경 도착*</text>
+    <rect x="36" y="293" width="648" height="88" fill="#dce9f3"/>
+    <rect x="36" y="293" width="8" height="88" fill="#165e8d"/>
+    <text x="60" y="351" font-size="37" font-weight="800">08:22</text>
+    <text x="258" y="348" font-size="22" font-weight="700">탑승 목표</text>
+    <text x="499" y="350" font-size="21" font-weight="700">08:38경 도착*</text>
+    <rect x="36" y="393" width="648" height="76" fill="#f1f3f4"/>
+    <text x="60" y="442" font-size="27" font-weight="700">08:26</text>
+    <text x="264" y="442" font-size="18">다음 열차</text>
+    <text x="527" y="442" font-size="19">08:42경 도착*</text>
+    <text x="36" y="509" font-size="19" font-weight="700">호텔 → 오도리역 10번 출구: 도보 약 5분</text>
+    <text x="36" y="537" font-size="17">계획: 07:45 호텔 출발 → 08:00 역 도착 → 08:22 탑승</text>
+    <line x1="36" x2="684" y1="559" y2="559" stroke="#c5c9cc"/>
+    <text x="36" y="583" font-size="14">*도착은 공식 역간 소요 16분을 출발 시각에 더한 계산값입니다.</text>
+    <text x="36" y="604" font-size="13">출처: 삿포로시 교통국 2026.8.1 평일표 · 역간 소요시간 / 작성 2026.11.29</text>
+  </g>
+</svg>
