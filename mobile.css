@@ -5,6 +5,16 @@
   details > summary { cursor: pointer; min-height: 44px; padding: 10px 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.live-status { max-width: 960px; margin: 0 auto; padding: 13px 30px; display: flex; justify-content: space-between; align-items: center; gap: 20px; border-bottom: 1px solid #bfc5c8; background: #f5f8fa; }
+.live-status-copy { display: grid; gap: 2px; min-width: 0; }
+.live-status-copy strong { font-size: 15px; color: #244f6b; }
+.live-status-copy span { font-size: 15px; font-weight: 650; line-height: 1.45; }
+.live-status-copy small { color: #4f5d64; font-size: 13px; line-height: 1.45; }
+.live-status-meta { display: flex; align-items: center; gap: 12px; flex: none; font-size: 13px; }
+.live-status-meta a { font-weight: 700; }
+.day.is-today > .day-head { border-top-color: #245c43; }
+.day tr.is-current { background: #e9f2f6; box-shadow: inset 4px 0 #244f6b; }
+.day tr.is-current td:first-child, .day tr.is-current td:nth-child(2) { color: #183c50; }
 @media screen and (max-width: 780px) {
   html { scroll-padding-top: 82px; }
   body { font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; }
@@ -19,6 +29,13 @@
   .mobile-actions summary { color: #555; font-size: 13px; font-weight: 700; }
   .mobile-actions-inner { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 12px; }
   .mobile-actions button { min-height: 44px; border: 1px solid #aeb4b7; background: #fff; padding: 8px 11px; font-size: 14px; }
+  .live-status { display: block; padding: 12px 18px; }
+  .live-status-copy strong { font-size: 14px; }
+  .live-status-copy span { font-size: 16px; }
+  .live-status-copy small { font-size: 14px; }
+  .live-status-meta { justify-content: space-between; margin-top: 7px; font-size: 13px; }
+  .live-status-meta a { min-height: 44px; display: inline-flex; align-items: center; }
+  .day tr.is-current { padding-left: 12px; padding-right: 8px; }
   .section-title h2, .section-head h2 { font-size: 21px; }
   .section-title span, .section-head p, .day-head p { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; }
   .chapter-title { font-size: 24px; }
@@ -75,4 +92,4 @@
   .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .summary strong { font-size: 16px; }
 }
-@media print { .mobile-jump, .field-note, .mobile-actions { display: none !important; } }
+@media print { .mobile-jump, .field-note, .mobile-actions, .live-status { display: none !important; } }
