@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>삿포로 · 오타루 음식점 후보 | 2026 가족여행</title>
+
 <style id="guide-theme">
 
 :root{--ink:#222;--muted:#5d6366;--line:#cfd3d5;--sky:#fff;--blue:#222;--teal:#222;--amber:#222;--paper:#fff;--bg:#fff;--warm:#fff}
@@ -32,6 +33,109 @@ table{width:100%;min-width:0;border-collapse:collapse}th{text-align:left;font-si
 @media print{html,body{background:#fff;font-size:9pt}header{max-width:none;padding:0 0 5mm;border-bottom:1px solid #222}header h1{font-size:19pt}.toolbar,.quick,.maplinks,.companion-note{display:none!important}main{max-width:none;margin:0;padding:0;box-shadow:none}.section-title,.section-head{margin:6mm 0 3mm}.section-title h2,.section-head h2{font-size:13pt}.hero{grid-template-columns:repeat(4,minmax(0,1fr))}.fact{padding:2mm;border-bottom:0;border-right:1px solid #ccc}.fact strong{font-size:9pt}.day{margin:0 0 5mm;break-inside:auto}.day-head{padding:2mm 0}.day-head h3{font-size:15pt}.day-body{padding:2mm 0 0}.day table{min-width:0}th,td,.day td:last-child{padding:1.5mm;font-size:7.5pt}.day td:first-child{width:24mm}.day td:nth-child(2){width:36%}thead{display:table-header-group}tr{break-inside:avoid}h2,h3,h4{break-after:avoid}.card,.restaurant,.note{break-inside:avoid}.grid2,.cards{grid-template-columns:1fr 1fr;gap:0 5mm}.visit-options{break-inside:auto}.sources{font-size:7pt}.tag,.pill{font-size:7pt}.key-confirmed,.key-route,.key-decision{color:#222!important;font-weight:800;text-decoration:underline;text-underline-offset:2px}}
 
 </style>
+<style id="mobile-style">/* Screen-only reading layer. The A4 book layout stays in the embedded print CSS. */
+@media screen and (min-width: 781px) { .mobile-jump, .field-note, .mobile-actions { display: none; } }
+@media screen {
+  :focus-visible { outline: 3px solid #245c43; outline-offset: 3px; }
+  details > summary { cursor: pointer; min-height: 44px; padding: 10px 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media screen and (max-width: 780px) {
+  html { scroll-padding-top: 82px; }
+  body { font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; }
+  [id] { scroll-margin-top: 82px; }
+  header, main { padding-left: 18px; padding-right: 18px; }
+  header h1, .book-front h1 { font-size: clamp(27px, 7vw, 34px); }
+  header p, .book-front p, .book-intro, .book-worknote, .companion-note { font-size: 14px; }
+  .toolbar { padding: 4px 12px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+  .toolbar a, .toolbar button { font-size: 14px; min-height: 48px; padding: 12px 11px; }
+  .toolbar a.active { font-weight: 800; }
+  .mobile-actions { max-width: 960px; margin: 0 auto; padding: 0 18px; border-bottom: 1px solid var(--line); }
+  .mobile-actions summary { color: #555; font-size: 13px; font-weight: 700; }
+  .mobile-actions-inner { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 12px; }
+  .mobile-actions button { min-height: 44px; border: 1px solid #aeb4b7; background: #fff; padding: 8px 11px; font-size: 14px; }
+  .section-title h2, .section-head h2 { font-size: 21px; }
+  .section-title span, .section-head p, .day-head p { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; }
+  .chapter-title { font-size: 24px; }
+  .book-meta, .book-meta b, .chapter-kicker, .book-front .document-type { font-size: 13px; }
+  .book-toc a { min-height: 48px; align-items: center; font-size: 16px; padding: 10px 0; }
+  .book-toc a span { font-size: 13px; }
+  .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact { padding: 12px 10px; border-right: 1px solid var(--line); }
+  .fact:nth-child(2n) { border-right: 0; }
+  .fact:nth-last-child(-n+2) { border-bottom: 0; }
+  .fact .label { font-size: 13px; }
+  .fact strong { font-size: 16px; }
+  .small, .card, .intro, .restaurant, .notice, .note, .visit-options li, .day-foot, .book-worknote { font-size: 14px; line-height: 1.65; }
+  .card, .restaurant, .notice { padding-top: 15px; padding-bottom: 15px; }
+  .card b, .restaurant h3 { font-size: 16px; }
+  .tag, .pill { font-size: 12px; padding: 2px 5px; }
+  .maplinks a, .quick a, .links a { display: inline-flex; align-items: center; min-height: 44px; padding: 7px 2px; font-size: 14px; }
+  .day { margin: 24px 0 34px; }
+  .day-head h3 { font-size: 22px; }
+  .day-head .tag { align-self: flex-start; }
+  .day .table-wrap tr { padding: 12px 0; border-top: 1px solid var(--line); }
+  .day .table-wrap td { display: block; padding: 2px 0; font-size: 16px; line-height: 1.5; }
+  .day .table-wrap td:before { content: none; }
+  .day .table-wrap td:first-child { color: #244f6b; font-size: 15px; font-weight: 800; }
+  .day .table-wrap td:nth-child(2) { font-weight: 700; }
+  .day .table-wrap td:last-child { padding-top: 5px; color: #555; font-size: 14px; font-weight: 400; }
+  .day .table-wrap td a { display: inline-block; min-height: 36px; }
+  .table-wrap:not(.day .table-wrap) td { font-size: 14px; }
+  .table-wrap:not(.day .table-wrap) td:before { font-size: 13px; }
+  .checklist li { padding: 10px 0; font-size: 16px; }
+  .checklist label { display: flex; align-items: flex-start; min-height: 44px; }
+  .checklist input, .budget-table input[type=checkbox] { width: 24px; height: 24px; flex: none; }
+  .checklist input { margin-top: 2px; }
+  input, button, select { font-size: 16px; }
+  .budget-intro, .budget-section>p, .budget-notes, .cash-status, .budget-controls label { font-size: 14px; }
+  .budget-table td, .budget-table td:last-child { font-size: 15px; }
+  .budget-table td:before { font-size: 13px; }
+  .budget-table input[type=number], .budget-controls input, .cash-status input { font-size: 16px; min-height: 44px; }
+  .summary span, .summary small { font-size: 13px; }
+  .summary strong { font-size: 18px; }
+  .add-row { min-height: 44px; font-size: 15px; }
+  .mobile-jump { display: flex; gap: 8px; overflow-x: auto; margin: 0 -18px 20px; padding: 0 18px 10px; -webkit-overflow-scrolling: touch; }
+  .mobile-jump a { flex: none; min-height: 44px; display: inline-flex; align-items: center; border: 1px solid #bfc5c8; padding: 8px 12px; color: #222; text-decoration: none; font-size: 14px; font-weight: 700; }
+  .field-note { border-left: 3px solid #244f6b; padding: 12px 14px; margin: 10px 0 15px; background: #f6f8f9; font-size: 14px; }
+  .field-note strong { display: block; font-size: 15px; margin-bottom: 4px; }
+  .field-note p { margin: 0; }
+  .field-note a { display: inline-flex; min-height: 44px; align-items: center; margin-right: 12px; }
+}
+@media screen and (max-width: 420px) {
+  .hero { grid-template-columns: 1fr 1fr; }
+  .fact strong { font-size: 15px; }
+  .day-head { display: block; }
+  .day-head .tag { margin-top: 8px; }
+  .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .summary strong { font-size: 16px; }
+}
+@media print { .mobile-jump, .field-note, .mobile-actions { display: none !important; } }
+</style><script id="mobile-script">document.addEventListener('DOMContentLoaded', () => {
+  const toolbar = document.querySelector('.toolbar');
+  if (!toolbar) return;
+  const buttons = [...toolbar.querySelectorAll('button')];
+  if (!buttons.length) return;
+
+  const actions = document.createElement('details');
+  actions.className = 'mobile-actions';
+  actions.innerHTML = '<summary>편집·저장·인쇄 도구</summary><div class="mobile-actions-inner"></div>';
+  toolbar.after(actions);
+  const inner = actions.querySelector('.mobile-actions-inner');
+  const media = window.matchMedia('(max-width: 780px)');
+
+  function placeButtons() {
+    if (media.matches) {
+      buttons.forEach(button => inner.append(button));
+    } else {
+      buttons.forEach(button => toolbar.append(button));
+      actions.open = false;
+    }
+  }
+  placeButtons();
+  media.addEventListener('change', placeButtons);
+});
+</script>
 </head>
 <body>
 <header><h1>삿포로 · 오타루 음식점 후보</h1><p>2026년 11월 30일~12월 3일 · 4인 가족 · 조사 기준 2026년 11월 17일</p></header>
