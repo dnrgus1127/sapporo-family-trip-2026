@@ -42,7 +42,14 @@
       if(c.date!==lastDate){lastDate=c.date;select(today>=0?today:c.date<dates[0]?0:3,false);return}
       rows.flat().forEach(x=>x.row.classList.remove('is-current'));
       let heading=`일본 ${c.date.slice(5)} ${c.label}`,now='여행 전입니다.',next='다음: 11/30 첫 일정';
-      if(today>=0){
+      const beforeStart=Date.now()<Date.parse('2026-11-30T07:45:00+09:00');
+      if(beforeStart){
+        const remaining=Math.max(0,Math.ceil((Date.parse('2026-11-30T07:45:00+09:00')-Date.now())/60000));
+        const hours=Math.floor(remaining/60),minutes=remaining%60;
+        now=`여행 시작까지 ${hours}시간 ${minutes}분 전`;
+        next='11/30 07:45 대구 출발 목표 · 일본·한국 같은 시각';
+      }
+      if(today>=0&&!beforeStart){
         const entries=rows[today],n=entries.findIndex(x=>x.start>c.minutes);
         const active=entries[n<0?entries.length-1:n-1],upcoming=n<0?null:entries[n];
         heading=`${today+1}일차 · 일본 ${c.label}`;
