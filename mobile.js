@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const actions = document.createElement('details');
   actions.className = 'mobile-actions';
-  actions.innerHTML = '<summary>편집·저장·인쇄 도구</summary><div class="mobile-actions-inner"></div>';
+  actions.innerHTML = '<summary>인쇄 도구</summary><div class="mobile-actions-inner"></div>';
   toolbar.after(actions);
   const inner = actions.querySelector('.mobile-actions-inner');
   const media = window.matchMedia('(max-width: 780px)');

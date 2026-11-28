@@ -40,7 +40,13 @@ table{width:100%;min-width:0;border-collapse:collapse}th{text-align:left;font-si
   details > summary { cursor: pointer; min-height: 44px; padding: 10px 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-.live-status { max-width: 960px; margin: 0 auto; padding: 13px 30px; display: flex; justify-content: space-between; align-items: center; gap: 20px; border-bottom: 1px solid #bfc5c8; background: #f5f8fa; }
+.live-status { position:sticky; top:48px; z-index:9; max-width:960px; margin:0 auto; padding:10px 30px; display:grid; gap:2px; border-bottom:1px solid #bfc5c8; background:#f5f8fa; box-shadow:0 2px 7px #00000012; }
+.live-status em {font-size:11px;font-style:normal;color:#60696e}
+.day-tabs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 16px;scroll-margin-top:155px}
+.day-tabs button {background:#fff;border:1px solid #bfc5c8;padding:9px 5px;font-weight:700;color:#333}
+.day-tabs button.active {background:#244f6b;color:#fff;border-color:#244f6b}
+.day[hidden] {display:none!important}
+.schedule-intro {font-size:12px;color:#555}
 .live-status-copy { display: grid; gap: 2px; min-width: 0; }
 .live-status-copy strong { font-size: 15px; color: #244f6b; }
 .live-status-copy span { font-size: 15px; font-weight: 650; line-height: 1.45; }
@@ -64,7 +70,10 @@ table{width:100%;min-width:0;border-collapse:collapse}th{text-align:left;font-si
   .mobile-actions summary { color: #555; font-size: 13px; font-weight: 700; }
   .mobile-actions-inner { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 12px; }
   .mobile-actions button { min-height: 44px; border: 1px solid #aeb4b7; background: #fff; padding: 8px 11px; font-size: 14px; }
-  .live-status { display: block; padding: 12px 18px; }
+  .live-status { top:48px; display:grid; padding:8px 16px; }
+  .live-status em {font-size:10px}
+  .day-tabs {gap:3px;background:#fff;padding:5px 0}
+  .day-tabs button {font-size:11px;line-height:1.2;min-height:42px}
   .live-status-copy strong { font-size: 14px; }
   .live-status-copy span { font-size: 16px; }
   .live-status-copy small { font-size: 14px; }
@@ -136,7 +145,7 @@ table{width:100%;min-width:0;border-collapse:collapse}th{text-align:left;font-si
 
   const actions = document.createElement('details');
   actions.className = 'mobile-actions';
-  actions.innerHTML = '<summary>편집·저장·인쇄 도구</summary><div class="mobile-actions-inner"></div>';
+  actions.innerHTML = '<summary>인쇄 도구</summary><div class="mobile-actions-inner"></div>';
   toolbar.after(actions);
   const inner = actions.querySelector('.mobile-actions-inner');
   const media = window.matchMedia('(max-width: 780px)');
@@ -156,10 +165,11 @@ table{width:100%;min-width:0;border-collapse:collapse}th{text-align:left;font-si
 </head>
 <body>
 <header><h1>삿포로 · 오타루 음식점 후보</h1><p>2026년 11월 30일~12월 3일 · 4인 가족 · 조사 기준 2026년 11월 17일</p></header>
-<div class="toolbar"><a href="삿포로_가족여행_가이드북.html">인쇄용 가이드북</a><a href="삿포로_가족여행_일정표.html">일정 자료</a><a href="삿포로_가족여행_교통_숙소.html">교통·숙소 자료</a><a href="삿포로_가족여행_체크리스트.html">준비·짐</a><a href="삿포로_가족여행_교통_현장_가이드.html">기차·지하철 길찾기</a><a href="삿포로_오타루_음식점_후보.html" class="active">음식점 후보</a><a href="삿포로_가족여행_예산.html">예산</a><a href="삿포로_가족여행_입국_면세_가이드.html">입국·면세 가이드</a><button id="editBtn" type="button">내용 수정</button><button id="saveBtn" type="button">수정본 HTML 저장</button><small>내용을 바꾼 뒤 수정본 HTML을 저장하세요.</small></div>
+<div class="toolbar"><a href="삿포로_가족여행_가이드북.html">가이드북</a><a href="삿포로_가족여행_일정표.html">날짜별 일정</a><a href="삿포로_가족여행_교통_숙소.html">교통·숙소</a><a href="삿포로_가족여행_체크리스트.html">준비·짐</a><a href="삿포로_가족여행_교통_현장_가이드.html">기차·지하철 길찾기</a><a href="삿포로_오타루_음식점_후보.html" class="active">음식점 후보</a><a href="삿포로_가족여행_예산.html">예산</a><a href="삿포로_가족여행_입국_면세_가이드.html">입국·면세 가이드</a><small>내용을 바꾼 뒤 수정본 HTML을 저장하세요.</small></div>
 <main>
-<p class="companion-note">이 페이지는 준비와 비교에 쓰는 작업 페이지입니다. 인쇄할 여행 책자는 <a href="삿포로_가족여행_가이드북.html">가이드북</a>에서 확인하세요.</p>
-<section class="intro meal-plan"><h2>날짜별 식사 계획 · 기본 8끼</h2><table><tbody><tr><th>11/30 월</th><td data-edit>저녁 스시: 사이카쿠 4인 예약 우선, 회전초밥은 카츠잇센·네무로 하나마루 후보 · 숙소 근처 에비스 상점에서 꼬치튀김과 한 잔은 선택. 식당 예약은 아직 미완료</td></tr><tr><th>12/1 화</th><td data-edit>06:15~06:45 간편식 · <strong class="key-confirmed">준페이 식당 점심 예약 완료</strong>(식사비 별도) · 18:10~18:30 삿포로역 복귀 후 19:30 전후 징기스칸 저녁. 식당 예약 미완료</td></tr><tr><th>12/2 수</th><td data-edit>라젠트 조식의 수프카레 계획 · 오타루 점심 라멘 쇼다이 · 저녁 정갈한 일식은 고신 우선 후보 · 예약이 어렵다면 이토엔의 다시 요리 대안 · 이자카야 2차는 선택</td></tr><tr><th>12/3 목</th><td data-edit>그리즈 호텔 조식 계획 · 13:00~13:30 삿포로역 짐 회수 중 간식·간단한 점심은 선택. 공항 이동 시간 우선</td></tr></tbody></table><p class="small">라젠트 운영사의 조식 소개에 수프카레가 있지만 12/2 당일 제공 여부와 예약의 조식 포함 여부는 미확인입니다. <a href="https://prtimes.jp/main/html/rd/p/000000010.000078053.html" target="_blank" rel="noopener">조식 메뉴 소개</a> · 마지막 날 든든한 점심을 먹으려면 머리대불 또는 공항 이동 계획을 다시 짜야 합니다.</p></section>
+
+
+<section class="intro meal-plan"><h2>날짜별 식사 계획 · 기본 8끼</h2><table><tbody><tr><th>11/30 월</th><td data-edit>저녁 스시: 사이카쿠 4인 예약 우선, 회전초밥은 카츠잇센·네무로 하나마루 후보 · 숙소 근처 에비스 상점에서 꼬치튀김과 한 잔은 선택. 식당 예약은 아직 미완료</td></tr><tr><th>12/1 화</th><td data-edit>06:15~06:45 간편식 · <strong class="key-confirmed">준페이 식당 점심 예약 완료</strong>(식사비 별도) · 18:10~18:30 삿포로역 복귀 후 19:30 전후 징기스칸 저녁. 식당 예약 미완료</td></tr><tr><th>12/2 수</th><td data-edit>라젠트 조식의 수프카레 계획 · 오타루 점심 라멘 쇼다이 · 저녁 정갈한 일식은 고신 우선 후보 · 예약이 어렵다면 이토엔의 다시 요리 대안 · 이자카야 2차는 선택</td></tr><tr><th>12/3 목</th><td data-edit>그리즈 호텔 조식 계획 · 13:00~13:30 삿포로역 짐 회수 중 간식·간단한 점심은 선택. 공항 이동 시간 우선</td></tr></tbody></table><p class="small">라젠트 운영사의 조식 소개에 수프카레가 있지만 12/2 당일 제공 여부와 예약의 조식 포함 여부는 미확인입니다. <a href="https://prtimes.jp/main/html/rd/p/000000010.000078053.html" target="_blank" rel="noopener">조식 메뉴 소개</a> · 마지막 날 든든한 점심을 먹으려면 두대불전 또는 공항 이동 계획을 다시 짜야 합니다.</p></section>
 <section class="intro"><b>고르는 기준</b><p>11/30(월) 삿포로 첫날, 12/1(화) 비에이 투어 뒤 저녁, 12/2(수) 오타루 점심·저녁에 맞춘 후보입니다. <b>예약을 마친 식당은 아직 없습니다.</b> 가격은 별도 표기가 없으면 1인당 대략적인 이용 금액이며, 실제 메뉴·인원·음료에 따라 달라집니다.</p><p>타베로그 <b>3.50~3.99점은 전체 상위 약 3%</b> 구간입니다. 점수는 단순 리뷰 평균이 아니므로 4인 좌석과 동선을 함께 봤습니다. 좌석이 있다는 정보와 <b>해당 날짜 4인 좌석이 확보됐다는 뜻은 다릅니다.</b> <a href="https://tabelog.com/help/score/" target="_blank" rel="noopener">타베로그 점수 설명</a></p><div class="quick"><a href="#sapporo">삿포로 후보</a><a href="#otaru">오타루 후보</a><a href="#izakaya">밤 이자카야</a><a href="#decision">결정 메모</a></div></section>
 
 <section id="sapporo"><div class="section-head"><h2>삿포로 · 오도리와 스스키노</h2><p>월요일 스시, 화요일 투어 후 징기스칸 우선 후보</p></div><p class="intro"><b>첫날 스시 선택:</b> 4인 동석과 다음 방문지의 시간을 지키려면 예약 가능한 사이카쿠 또는 회전초밥이 아닌 시키 하나마루 스스키노점을 먼저 확인. 회전초밥을 원하면 숙소 근처 카츠잇센, 홋카이도 인기 체인을 원하면 네무로 하나마루 코코노 스스키노점을 후보로 둡니다. 토리톤은 공식 점포 목록에 오도리·스스키노점이 없고 가장 가까운 도심 쪽 점포도 마루야마·기타8조 쪽이라 첫날에는 우회가 큽니다. 회전초밥의 대기는 예측할 수 없어 AOAO 21:00 마지막 입장을 보장하지 않습니다. <a href="https://toriton-kita1.jp/shop/" target="_blank" rel="noopener">토리톤 공식 점포</a></p><div class="cards">
@@ -209,8 +219,8 @@ table{width:100%;min-width:0;border-collapse:collapse}th{text-align:left;font-si
 <script>
 (function(){
   const editBtn=document.getElementById('editBtn');let editing=false;
-  editBtn.addEventListener('click',()=>{editing=!editing;document.body.classList.toggle('edit-on',editing);document.querySelectorAll('[data-edit]').forEach(el=>{el.contentEditable=editing?'true':'false';el.spellcheck=false});editBtn.textContent=editing?'수정 종료':'내용 수정'});
-  document.getElementById('saveBtn').addEventListener('click',()=>{const copy=document.documentElement.cloneNode(true);copy.querySelector('body').classList.remove('edit-on');copy.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));copy.querySelector('#editBtn').textContent='내용 수정';const html='<!doctype html>\n'+copy.outerHTML;const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='삿포로_오타루_음식점_후보_수정본.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+  editBtn?.addEventListener('click',()=>{editing=!editing;document.body.classList.toggle('edit-on',editing);document.querySelectorAll('[data-edit]').forEach(el=>{el.contentEditable=editing?'true':'false';el.spellcheck=false});editBtn.textContent=editing?'수정 종료':'내용 수정'});
+  document.getElementById('saveBtn')?.addEventListener('click',()=>{const copy=document.documentElement.cloneNode(true);copy.querySelector('body').classList.remove('edit-on');copy.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));copy.querySelector('#editBtn').textContent='내용 수정';const html='<!doctype html>\n'+copy.outerHTML;const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='삿포로_오타루_음식점_후보_수정본.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 })();
 </script>
 </body>

@@ -1,121 +1,64 @@
-/* The highlight follows the written plan. It does not read live flight or train operations. */
+/* Japan-time marker for the written plan; operational times remain unverified. */
 (() => {
-  const tripDates = ['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03'];
-  const timePattern = /^(\d{1,2}):(\d{2})(?:\s*[–-]\s*(\d{1,2}):(\d{2}))?/;
-
-  function clockInJapan(now) {
-    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit',
-      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-    }).formatToParts(now).filter(part => part.type !== 'literal').map(part => [part.type, part.value]));
-    return { date: `${parts.year}-${parts.month}-${parts.day}`,
-      minutes: Number(parts.hour) * 60 + Number(parts.minute),
-      label: `${parts.hour}:${parts.minute}` };
+  const dates = ['2026-11-30','2026-12-01','2026-12-02','2026-12-03'];
+  const pattern = /^(\d{1,2}):(\d{2})(?:\s*[–-]\s*(\d{1,2}):(\d{2}))?/;
+  function clock() {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+      timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',
+      hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+    }).formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
+    return {date:`${p.year}-${p.month}-${p.day}`,minutes:+p.hour*60 + +p.minute,label:`${p.hour}:${p.minute}`};
   }
-
-  function readRows(day) {
-    return [...day.querySelectorAll('.day-body > .table-wrap tbody tr')].flatMap(row => {
-      const cells = row.querySelectorAll('td');
-      if (cells.length < 2) return [];
-      const timeText = cells[0].textContent.trim();
-      const match = timeText.match(timePattern);
-      if (!match) return [];
-      return [{ row, timeText, activity: cells[1].textContent.trim(),
-        start: Number(match[1]) * 60 + Number(match[2]),
-        end: match[3] ? Number(match[3]) * 60 + Number(match[4]) : null }];
+  function read(day) {
+    return [...day.querySelectorAll('.day-body > .table-wrap tbody tr')].flatMap(row=>{
+      const c=row.querySelectorAll('td'), t=c[0]?.textContent.trim(), m=t?.match(pattern);
+      return c.length<2||!m?[]:[{row,time:t,activity:c[1].textContent.trim(),
+        start:+m[1]*60 + +m[2],end:m[3]?+m[3]*60 + +m[4]:null}];
     });
   }
-
-  function getState(clock, days) {
-    const dayIndex = tripDates.indexOf(clock.date);
-    if (dayIndex < 0) {
-      return { phase: clock.date < tripDates[0] ? 'before-trip' : 'after-trip', dayIndex };
+  document.addEventListener('DOMContentLoaded',()=>{
+    const days=dates.map((_,i)=>document.getElementById(`day${i+1}`));
+    const toolbar=document.querySelector('.toolbar'), main=document.querySelector('main');
+    if(days.some(x=>!x)||!toolbar||!main)return;
+    const rows=days.map(read), status=document.createElement('div'), tabs=document.createElement('nav');
+    status.className='live-status';status.setAttribute('aria-live','polite');status.setAttribute('aria-label','지금과 다음 일정');
+    tabs.className='day-tabs';tabs.setAttribute('aria-label','날짜 선택');
+    toolbar.after(status);main.prepend(tabs);
+    let selected=-1,lastDate='';
+    const buttons=dates.map((_,i)=>{
+      const b=document.createElement('button');b.type='button';
+      b.textContent=`${i+1}일차 · ${['11/30','12/1','12/2','12/3'][i]}`;
+      b.addEventListener('click',()=>select(i,true));tabs.append(b);return b;
+    });
+    function select(i,scroll) {
+      selected=i;
+      days.forEach((d,n)=>{d.hidden=n!==i});
+      buttons.forEach((b,n)=>{b.classList.toggle('active',n===i);b.setAttribute('aria-current',n===i?'date':'false')});
+      if(scroll)tabs.scrollIntoView({behavior:'smooth',block:'start'});
+      render();
     }
-    const rows = days[dayIndex] || [];
-    const nextIndex = rows.findIndex(item => item.start > clock.minutes);
-    if (nextIndex === 0) return { phase: 'before-first', dayIndex, next: rows[0] };
-    const currentIndex = nextIndex < 0 ? rows.length - 1 : nextIndex - 1;
-    const current = rows[currentIndex];
-    const next = nextIndex < 0 ? null : rows[nextIndex];
-    if (!current) return { phase: 'empty', dayIndex };
-    if (current.end !== null && clock.minutes >= current.end) {
-      return { phase: next ? 'between' : 'finished-day', dayIndex, next };
-    }
-    return { phase: 'current', dayIndex, current, next };
-  }
-
-  function mount() {
-    const dayElements = tripDates.map((_, index) => document.getElementById(`day${index + 1}`));
-    if (dayElements.some(day => !day)) return;
-    const days = dayElements.map(readRows);
-    const toolbar = document.querySelector('.toolbar');
-    if (!toolbar) return;
-    const status = document.createElement('section');
-    status.className = 'live-status';
-    status.setAttribute('aria-label', '현재 여행 일정');
-    const actions = document.querySelector('.mobile-actions');
-    (actions || toolbar).after(status);
-
     function render() {
-      const clock = clockInJapan(new Date());
-      const state = getState(clock, days);
-      document.querySelectorAll('.day.is-today, .day tr.is-current').forEach(el => {
-        el.classList.remove('is-today', 'is-current');
-      });
-      const label = document.createElement('div');
-      label.className = 'live-status-copy';
-      const title = document.createElement('strong');
-      const detail = document.createElement('span');
-      const nextLine = document.createElement('small');
-      let target = null;
-      if (state.dayIndex >= 0) {
-        dayElements[state.dayIndex].classList.add('is-today');
-        target = dayElements[state.dayIndex];
-      }
-      if (state.phase === 'before-trip') {
-        title.textContent = '여행 시작 전';
-        detail.textContent = '첫 일정: 11/30 07:45 대구에서 자가용 출발';
-      } else if (state.phase === 'after-trip') {
-        title.textContent = '여행 일정 종료';
-        detail.textContent = '2026년 12월 3일 귀국 일정까지 표시했습니다.';
-      } else if (state.phase === 'current') {
-        state.current.row.classList.add('is-current');
-        target = state.current.row;
-        title.textContent = `${state.dayIndex + 1}일차 · 현재 예상 일정`;
-        detail.textContent = `${state.current.timeText}  ${state.current.activity}`;
-        if (state.next) nextLine.textContent = `다음: ${state.next.timeText}  ${state.next.activity}`;
-      } else if (state.phase === 'before-first' || state.phase === 'between') {
-        title.textContent = `${state.dayIndex + 1}일차 · 다음 일정 대기`;
-        detail.textContent = `${state.next.timeText}  ${state.next.activity}`;
-      } else {
-        title.textContent = `${state.dayIndex + 1}일차 · 계획된 일정 종료`;
-        detail.textContent = '다음 이동이 있으면 실제 교통편과 예약 내역을 확인하세요.';
-      }
-      label.append(title, detail);
-      if (nextLine.textContent) label.append(nextLine);
-      const meta = document.createElement('div');
-      meta.className = 'live-status-meta';
-      const time = document.createElement('span');
-      time.textContent = `일본 현지 ${clock.label}`;
-      meta.append(time);
-      if (target) {
-        const link = document.createElement('a');
-        link.href = `#day${state.dayIndex + 1}`;
-        link.textContent = '해당 일정 보기';
-        link.addEventListener('click', event => {
-          event.preventDefault();
-          target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-        });
-        meta.append(link);
-      }
-      status.replaceChildren(label, meta);
-      status.dataset.phase = state.phase;
+      const c=clock(),today=dates.indexOf(c.date);
+      if(c.date!==lastDate){lastDate=c.date;select(today>=0?today:c.date<dates[0]?0:3,false);return}
+      rows.flat().forEach(x=>x.row.classList.remove('is-current'));
+      let heading=`일본 ${c.date.slice(5)} ${c.label}`,now='여행 전입니다.',next='다음: 11/30 첫 일정';
+      if(today>=0){
+        const entries=rows[today],n=entries.findIndex(x=>x.start>c.minutes);
+        const active=entries[n<0?entries.length-1:n-1],upcoming=n<0?null:entries[n];
+        heading=`${today+1}일차 · 일본 ${c.label}`;
+        if(active&&c.minutes>=active.start&&(active.end===null||c.minutes<active.end)){
+          now=`지금(계획): ${active.time} ${active.activity}`;
+          if(selected===today)active.row.classList.add('is-current');
+        }else if(active&&!upcoming){now='오늘 계획된 일정이 끝났습니다.'}
+        else{now='현재는 이동·대기 또는 일정 전 시간입니다.'}
+        next=upcoming?`다음: ${upcoming.time} ${upcoming.activity}`:'다음 일정 없음';
+      }else if(c.date>dates[3]){now='여행 일정이 종료됐습니다.';next='다음 일정 없음'}
+      const strong=document.createElement('strong'),span=document.createElement('span'),small=document.createElement('small'),em=document.createElement('em');
+      strong.textContent=heading;span.textContent=now;small.textContent=next;
+      em.textContent=today>=0&&selected!==today?`${selected+1}일차를 보는 중 · 현재 일정은 ${today+1}일차`:'표의 시각은 계획입니다. 실제 운행은 현장에서 확인하세요.';
+      status.replaceChildren(strong,span,small,em);
     }
-    render();
-    setInterval(render, 30_000);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
-  }
-
-  if (typeof window !== 'undefined') window.travelScheduleLogic = { clockInJapan, getState };
-  if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', mount);
+    render();setInterval(render,30000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+  });
 })();
