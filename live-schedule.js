@@ -21,6 +21,32 @@
     const toolbar=document.querySelector('.toolbar'), main=document.querySelector('main');
     if(days.some(x=>!x)||!toolbar||!main)return;
     const rows=days.map(read), status=document.createElement('div'), tabs=document.createElement('nav');
+    const places=[
+      ['화이트 일루미네이션','오도리공원의 겨울 조명과 뮌헨 크리스마스 마켓. 1일차는 날씨에 따라 선택합니다.','https://www.sapporo.travel/ko/event/event-list/sapporo_white_illumination/'],
+      ['TV타워','오도리공원 동쪽의 전망대. 비 오는 날 저녁 방문 계획입니다.','https://www.tv-tower.co.jp/pricetime.html/'],
+      ['준페이','비에이 투어 중 점심 예약 완료. 식사 시각과 메뉴는 예약 내역을 확인하세요.','https://experiences.myrealtrip.com/products/3417852'],
+      ['징기스칸','홋카이도식 양고기 구이. 식당과 4인 좌석은 아직 미예약입니다.','https://www.matsuo1956.jp/shop/susukino/'],
+      ['두대불전 관람','마코마나이 타키노 묘원의 대불을 관람합니다. 겨울 개방 10:00–15:00.','https://www.takinoreien.com/'],
+      ['오타루 운하','오타루의 창고와 운하를 따라 걷는 야경 산책 구간입니다.','https://otaru.gr.jp/'],
+      ['오타루 오르골당 본관','메르헨 교차로의 오르골 전문점. 09:00 개점.','https://www.otaru-orgel.co.jp/shop'],
+      ['돈키호테에서 기념품','오타루역 맞은편 매장. 21:00 폐점.','https://www.donki.com/en/store/shop_detail.php?shop_id=268'],
+      ['메가 돈키호테 삿포로','다누키코지 본점. 24시간 영업으로 안내됩니다.','https://www.donki.com/store/shop_detail.php?shop_id=555'],
+      ['스시 저녁','삿포로에서 스시 저녁을 먹을 계획입니다. 식당과 4인 좌석은 미예약입니다.','https://saikaku-tanukikoji.com/menu/'],
+      ['오타루 일본식 저녁','오타루에서 정갈한 일본식 식사를 할 계획입니다. 식당은 미예약입니다.','https://otaru.gr.jp/']
+    ];
+    rows.flat().forEach(({row,activity})=>{
+      const place=places.find(([key])=>activity.includes(key)); if(!place)return;
+      const cell=row.cells[1],detail=document.createElement('details'),summary=document.createElement('summary');
+      summary.textContent='장소 정보 보기'; detail.append(summary);
+      const p=document.createElement('p');p.textContent=place[1];
+      const a=document.createElement('a');a.href=place[2];a.textContent='공식 안내';a.target='_blank';a.rel='noopener';
+      detail.append(p,a);cell.append(detail);
+      const timeButton=document.createElement('button');
+      timeButton.type='button';timeButton.className='time-detail-button';timeButton.textContent=row.cells[0].textContent.trim();
+      timeButton.setAttribute('aria-label',timeButton.textContent+' 장소 정보 펼치기');
+      timeButton.addEventListener('click',()=>{detail.open=!detail.open;timeButton.setAttribute('aria-expanded',String(detail.open))});
+      timeButton.setAttribute('aria-expanded','false');row.cells[0].replaceChildren(timeButton);
+    });
     status.className='live-status';status.setAttribute('aria-live','polite');status.setAttribute('aria-label','지금과 다음 일정');
     tabs.className='day-tabs';tabs.setAttribute('aria-label','날짜 선택');
     toolbar.after(status);main.prepend(tabs);
@@ -44,9 +70,9 @@
       let heading=`일본 ${c.date.slice(5)} ${c.label}`,now='여행 전입니다.',next='다음: 11/30 첫 일정';
       const beforeStart=Date.now()<Date.parse('2026-11-30T07:45:00+09:00');
       if(beforeStart){
-        const remaining=Math.max(0,Math.ceil((Date.parse('2026-11-30T07:45:00+09:00')-Date.now())/60000));
-        const hours=Math.floor(remaining/60),minutes=remaining%60;
-        now=`여행 시작까지 ${hours}시간 ${minutes}분 전`;
+        const remaining=Math.max(0,Math.ceil((Date.parse('2026-11-30T07:45:00+09:00')-Date.now())/1000));
+        const days=Math.floor(remaining/86400),hours=Math.floor(remaining%86400/3600),minutes=Math.floor(remaining%3600/60),seconds=remaining%60;
+        now=`여행 시작까지 ${days}일 ${hours}시간 ${minutes}분 ${seconds}초 전`;
         next='11/30 07:45 대구 출발 목표 · 일본·한국 같은 시각';
       }
       if(today>=0&&!beforeStart){
@@ -65,7 +91,7 @@
       em.textContent=today>=0&&selected!==today?`${selected+1}일차를 보는 중 · 현재 일정은 ${today+1}일차`:'표의 시각은 계획입니다. 실제 운행은 현장에서 확인하세요.';
       status.replaceChildren(strong,span,small,em);
     }
-    render();setInterval(render,30000);
+    render();setInterval(render,1000);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
   });
 })();

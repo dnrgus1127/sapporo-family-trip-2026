@@ -40,6 +40,8 @@ table{width:100%;min-width:0;border-collapse:collapse}th{text-align:left;font-si
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .live-status { position:sticky; top:48px; z-index:9; max-width:960px; margin:0 auto; padding:10px 30px; display:grid; gap:2px; border-bottom:1px solid #bfc5c8; background:#f5f8fa; box-shadow:0 2px 7px #00000012; }
 .live-status em {font-size:11px;font-style:normal;color:#60696e}
+.day td details{margin-top:8px;padding:8px 10px;border:1px solid #d4dadc;background:#fff;font-size:13px}.day td details summary{cursor:pointer;font-weight:700;color:#244f6b}.day td details p{margin:7px 0}.day td details a{font-weight:700}
+.time-detail-button{border:0;background:transparent;color:#244f6b;font:inherit;font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:3px;padding:3px 0;cursor:pointer}
 .day-tabs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 16px;scroll-margin-top:155px}
 .day-tabs button {background:#fff;border:1px solid #bfc5c8;padding:9px 5px;font-weight:700;color:#333}
 .day-tabs button.active {background:#244f6b;color:#fff;border-color:#244f6b}
@@ -160,9 +162,9 @@ table{width:100%;min-width:0;border-collapse:collapse}th{text-align:left;font-si
   media.addEventListener('change', placeButtons);
 });
 </script><style id="ticket-style">
-.flight-tickets{display:grid;gap:10px;align-content:start}.ticket{border:1px solid #b9c1b2;background:#fff;break-inside:avoid}.ticket-head{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#b4d234;color:#17220b}.ticket-head b{font-size:17px;font-style:italic;letter-spacing:.04em}.ticket-head span{font-size:12px;flex:1}.ticket-head strong{font-size:16px}.ticket-route{display:grid;grid-template-columns:1fr 36px 1fr;align-items:center;padding:14px 16px;gap:8px}.ticket-route div{display:grid;gap:2px}.ticket-route div:last-child{text-align:right}.ticket-route small{font-size:11px;color:#555}.ticket-route b{font-size:23px;letter-spacing:.05em}.ticket-route strong{font-size:21px}.ticket-route>span{text-align:center;color:#709418;font-size:23px}.ticket-note{font-size:12px;line-height:1.5;margin:0;color:#555}@media(max-width:600px){.ticket-head{padding:9px 12px}.ticket-route{padding:12px}.ticket-route b{font-size:21px}}@media print{.ticket-head{print-color-adjust:exact;-webkit-print-color-adjust:exact}.ticket{break-inside:avoid}}
+.flight-tickets{display:grid;gap:10px;align-content:start}.ticket{border:1px solid #b9c1b2;background:#fff;break-inside:avoid}.ticket-head{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#b4d234;color:#17220b}.ticket-head b{font-size:17px;font-style:italic;letter-spacing:.04em}.ticket-head span{font-size:12px;flex:1}.ticket-head strong{font-size:16px}.ticket-route{display:grid;grid-template-columns:1fr 36px 1fr;align-items:center;padding:14px 16px;gap:8px}.ticket-route div{display:grid;gap:2px}.ticket-route div:last-child{text-align:right}.ticket-route small{font-size:11px;color:#555}.ticket-route b{font-size:23px;letter-spacing:.05em}.ticket-route strong{font-size:21px}.ticket-route>span{text-align:center;color:#709418;font-size:23px}.ticket-note{font-size:12px;line-height:1.5;margin:0;color:#555}.hotel-keys{display:grid;gap:10px}.hotel-key{border:1px solid #c3c7c1;padding:16px;display:grid;gap:7px;position:relative;overflow:hidden;background:#f5f7f3;min-height:135px}.hotel-key span{font-size:11px;letter-spacing:.12em;color:#475c43}.hotel-key b{font-size:19px}.hotel-key a{font-weight:700;position:relative;z-index:1}.hotel-key small{color:#505b50}.hotel-key i{position:absolute;right:12px;bottom:0;font-size:36px;color:#b5c3ad;font-style:normal}.hotel-key.otaru{background:#f3f6f8}.hotel-key.otaru i{color:#acc2ce}.rail-ticket,.bus-ticket{border:1px solid #aeb9bf;border-left:6px solid #406b7c}.bus-ticket{border-left-color:#a67b49}.rail-ticket b,.bus-ticket b{letter-spacing:.06em}@media(max-width:600px){.ticket-head{padding:9px 12px}.ticket-route{padding:12px}.ticket-route b{font-size:21px}}@media print{.ticket-head{print-color-adjust:exact;-webkit-print-color-adjust:exact}.ticket,.hotel-key{break-inside:avoid}}
 </style></head><body data-save-name="삿포로_가족여행_가이드북">
-<nav class="toolbar" aria-label="여행 페이지"><a href="삿포로_가족여행_가이드북.html" class="active">가이드북</a><a href="삿포로_가족여행_일정표.html">날짜별 일정</a><a href="삿포로_가족여행_교통_숙소.html">교통·숙소</a><a href="삿포로_가족여행_교통_현장_가이드.html">기차·지하철 길찾기</a><a href="삿포로_가족여행_체크리스트.html">준비·짐</a><a href="삿포로_오타루_음식점_후보.html">음식점 후보</a><a href="삿포로_가족여행_예산.html">예산</a><a href="삿포로_가족여행_입국_면세_가이드.html">입국·면세 가이드</a><button onclick="window.print()" type="button">책자 인쇄/PDF</button></nav>
+<nav class="toolbar" aria-label="여행 페이지"><a href="삿포로_가족여행_가이드북.html" class="active">가이드북</a><a href="삿포로_가족여행_일정표.html">날짜별 일정</a><a href="삿포로_가족여행_체크리스트.html">준비·짐</a><a href="삿포로_가족여행_입국_면세_가이드.html">입국·면세 가이드</a><a href="삿포로_가족여행_교통_숙소.html">교통·숙소</a><a href="삿포로_가족여행_교통_현장_가이드.html">기차·지하철 길찾기</a><a href="삿포로_가족여행_예산.html">예산</a><button onclick="window.print()" type="button">책자 인쇄/PDF</button></nav>
 <main>
 <section class="book-front"><p class="document-type">2026 삿포로·오타루 여행 안내서</p>
 <h1>삿포로·오타루 가족여행</h1><p>2026년 11월 30일(월)–12월 3일(목) · 3박 4일 · 4인</p>
@@ -170,21 +172,19 @@ table{width:100%;min-width:0;border-collapse:collapse}th{text-align:left;font-si
 <section class="book-chapter"><h2 class="chapter-title">여행 중 바로 보기</h2>
 <nav class="book-toc" aria-label="여행 페이지">
 <a href="삿포로_가족여행_일정표.html"><span>01</span> 날짜별 일정 · 현재/다음 일정</a>
-<a href="삿포로_가족여행_교통_현장_가이드.html"><span>02</span> 공항·JR·지하철 길찾기</a>
-<a href="삿포로_가족여행_교통_숙소.html"><span>03</span> 교통·숙소 핵심 정보</a>
-<a href="삿포로_가족여행_체크리스트.html"><span>04</span> 예약·준비물 체크리스트</a>
-<a href="삿포로_오타루_음식점_후보.html"><span>05</span> 음식점 후보</a>
-<a href="삿포로_가족여행_예산.html"><span>06</span> 예산</a>
-<a href="삿포로_가족여행_입국_면세_가이드.html"><span>07</span> 입국·면세</a></nav></section>
+<a href="삿포로_가족여행_체크리스트.html"><span>02</span> 준비·짐</a>
+<a href="삿포로_가족여행_입국_면세_가이드.html"><span>03</span> 입국·면세 가이드</a>
+<a href="삿포로_가족여행_교통_숙소.html"><span>04</span> 교통·숙소</a>
+<a href="삿포로_가족여행_교통_현장_가이드.html"><span>05</span> 기차·지하철 길찾기</a>
+<a href="삿포로_가족여행_예산.html"><span>06</span> 예산</a></nav></section>
 <section class="book-chapter"><h2 class="chapter-title">확정 정보</h2>
 <div class="grid2"><div class="flight-tickets" aria-label="진에어 항공편 안내"><div class="ticket"><div class="ticket-head"><b>JIN AIR</b><span>가는 편 · 11.30 월</span><strong>LJ527</strong></div><div class="ticket-route"><div><small>김해</small><b>PUS</b><strong>13:50</strong></div><span aria-hidden="true">✈</span><div><small>신치토세</small><b>CTS</b><strong>16:10</strong><small>도착 예정</small></div></div></div><div class="ticket"><div class="ticket-head"><b>JIN AIR</b><span>오는 편 · 12.03 목</span><strong>LJ528</strong></div><div class="ticket-route"><div><small>신치토세</small><b>CTS</b><strong>17:10</strong></div><span aria-hidden="true">✈</span><div><small>김해</small><b>PUS</b><strong>19:55</strong><small>도착 예정</small></div></div></div><p class="ticket-note">4인 · 무료 위탁수하물 1인 15kg · 현지 시각 · 실제 운항은 항공사 확인</p></div>
-<div class="card"><b>숙소</b><p>11/30–12/2 <a href="https://lagent.jp/sapporo-odori/ko/">라젠트 스테이 삿포로 오도리</a> · 라젠트 스타일 5<br>12/2–12/3 <a href="https://gridshotel.com/otaru/ko/">그리즈 프리미엄 호텔 오타루</a> · 4인 패밀리룸</p></div></div>
-<div class="card"><b>예약과 결정</b><p>비에이 투어 12/1 07:40 집합, 준페이 점심 예약 완료. 저녁 식당은 미예약. 12/2 오전 두대불전 방문 후 오타루로 이동하고, 12/3 오전 오르골당을 본 뒤 공항으로 직행합니다.</p></div></section>
+<div class="hotel-keys"><div class="hotel-key"><span>✳ SAPPORO · 2 NIGHTS</span><b>11.30 → 12.02</b><a href="https://lagent.jp/sapporo-odori/ko/">라젠트 스테이 삿포로 오도리</a><small>라젠트 스타일 5 · 4인</small><i aria-hidden="true">✦ ☼ ✦</i></div><div class="hotel-key otaru"><span>◈ OTARU · 1 NIGHT</span><b>12.02 → 12.03</b><a href="https://gridshotel.com/otaru/ko/">그리즈 프리미엄 호텔 오타루</a><small>패밀리룸 · 4인</small><i aria-hidden="true">⌂ ≋ ⌂</i></div></div></div></section>
 <section class="book-chapter"><h2 class="chapter-title">현장 교통 요점</h2>
-<div class="grid2"><div class="card"><b>JR</b><p>공항·삿포로·오타루 이동 때 실제 출발편을 역에서 확인. 부모님 U시트 2석, 나머지 2명 자유석 계획.</p></div>
+<div class="grid2"><div class="card rail-ticket"><b>JR · 승차 안내</b><p><strong>공항 → 삿포로 → 오타루 → 공항</strong><br>부모님 U시트 2석 · 두 분 자유석. 실제 열차·승강장은 역에서 확인.</p></div>
 <div class="card"><b>교통카드</b><p>새 스이카·Kitaca 발급은 불필요합니다. 보유 카드가 있으면 사용하고, 없으면 JR·지하철 표와 버스 현금을 준비하세요.</p></div>
 <div class="card"><b>짐 보관</b><p>12/2 라젠트 체크아웃 후, 12/3 그리즈 체크아웃 후 각각 해당 호텔 프런트에 짐을 맡겼다가 당일 회수합니다.</p></div>
-<div class="card"><b>두대불전</b><p>라젠트에서 오도리역 10번 출구까지 도보 약 5분. 난보쿠선 오도리 08:22 → 마코마나이 약 08:38, 2번 승강장 真108 09:15 → 두대불전 앞 09:40 계획. 11:55 귀로. <a href="transport-assets/12월2일_지하철_한국어.svg">지하철 한국어 이미지</a> · <a href="transport-assets/12월2일_108버스_한국어.svg">버스 한국어 이미지</a> · <a href="https://www.city.sapporo.jp/st/s110/94272.html">지하철 원문</a> · <a href="https://www.chuo-bus.co.jp/feature/dia-summer2026/pdf/sapporo_G.pdf">버스 원문</a>; 당일 운행 재확인.</p></div></div></section>
+<div class="card bus-ticket"><b>BUS TICKET · 真108</b><p><strong>09:15 마코마나이 → 두대불전 앞</strong><br>12/2 · 2번 승강장 · 귀로 11:55<br>오도리 08:22 지하철로 연결. <a href="transport-assets/12월2일_108버스_한국어.svg">한국어 시간표</a> · <a href="https://www.chuo-bus.co.jp/feature/dia-summer2026/pdf/sapporo_G.pdf">공식 원문</a> · 당일 운행 확인.</p></div></div></section>
 </main>
 <script>
 (function(){
