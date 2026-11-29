@@ -56,6 +56,11 @@
       '스시 저녁':['https://ximg.retty.me/resize/s600x600/q80/das/-/retty/img_repo/2l/01/30364398.jpg','Retty 사이카쿠 방문 사진 · 후보','https://retty.me/area/PRE01/ARE164/SUB43804/100001558930/53510051/']
       ,'크리스마스 트리':['https://daichi-trip.com/wp-content/uploads/2023/01/IMG_6810-1536x1024.jpg','HOKKAIDO LOG · 촬영 시점 계절 차이','https://daichi-trip.com/christmastree/']
       ,'흰수염 폭포':['https://i0.wp.com/www.curtislabtw.com/wp-content/uploads/2023/03/2023-03-01-13.04.51.jpg?ssl=1&w=1000','여행 후기 사진','https://www.curtislabtw.com/%E7%BE%8E%E7%91%9B%E6%99%AF%E9%BB%9E/']
+      ,'스나가와 하이웨이':['https://sunagawa-kankou.com/kankou/images/917721950737430dab844fd9714f118c.jpg','스나가와 관광협회 · 계절 사진','https://sunagawa-kankou.com/kankokyokai/2758/']
+      ,'패치워크 로드':['https://sawayan1980.up.seesaa.net/image/20200227080759276.jpg','일본 여행기 · 겨울 사진','https://resshatabi.com/article/%E5%86%AC%E3%81%AE%E7%BE%8E%E7%91%9B-%E3%83%91%E3%83%83%E3%83%81%E3%83%AF%E3%83%BC%E3%82%AF%E3%81%AE%E8%B7%AF%E3%82%92%E5%BE%92%E6%AD%A9%E3%81%A7%E3%82%81%E3%81%90%E3%82%8B%E6%97%85%E3%80%80-6']
+      ,'비에이역·준페이':['https://www.visit-hokkaido.jp/lsc/upfile/courseDetail/0000/0393/393_1_l.jpg','홋카이도 공식 관광 · 비에이역','https://www.visit-hokkaido.jp/en/plan/detail_21.html']
+      ,'탁진관':['https://ak-d.tripcdn.com/images/1mi44224x97psbfwk99A0.jpg?proc=source%2Ftrip','Trip.com 방문 사진 · 겨울','https://sa.trip.com/moments/detail/biei-14559-137061157?locale=en-SA']
+      ,'사계채의 언덕':['https://pimg.1px.tw/weiyingliao/1704353629-4289873993-g.jpg','방문 여행기 · 겨울','https://weiyingliao.pixnet.net/blog/posts/7122233031']
     };
     rows.flat().forEach(({row,activity})=>{
       const place=places.find(([key])=>activity.includes(key)); if(!place)return;
