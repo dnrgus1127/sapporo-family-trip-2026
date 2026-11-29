@@ -103,7 +103,7 @@
       const beforeStart=Date.now()<Date.parse('2026-11-30T07:45:00+09:00');
       let suggestion=null;
       const guide='삿포로_가족여행_입국_면세_가이드.html';
-      if(beforeStart)suggestion=['출발 전 · Visit Japan Web 등록','여권 4개와 입국 QR을 미리 확인하세요.',guide+'#visit'];
+      if(beforeStart)suggestion=['Visit Japan Web 등록 완료','여권 4개와 입국 QR을 미리 확인하세요.',guide+'#visit'];
       else if(c.date==='2026-11-30'&&c.minutes<645)suggestion=['김해공항 주차 현황','출발 전 P1·P2·P3 주차 가능 대수를 확인하세요.','https://www.airport.co.kr/gimhae/index.do'];
       else if(c.date==='2026-11-30'&&c.minutes<830)suggestion=['김해공항 출국 안내','체크인·수하물 위탁부터 면세점까지 순서 보기',guide+'#gimhae'];
       else if(c.date==='2026-11-30'&&c.minutes>=970&&c.minutes<1090)suggestion=['일본 입국 안내','Visit Japan Web QR과 여권을 준비하세요.',guide+'#visit'];

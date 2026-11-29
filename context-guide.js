@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
     const date=`${p.year}-${p.month}-${p.day}`,m=+p.hour*60 + +p.minute;
     let item=null;
-    if(Date.now()<Date.parse('2026-11-30T07:45:00+09:00'))item=['출발 전 · Visit Japan Web 등록','여권 4개와 입국 QR 준비',guide+'#visit'];
+    if(Date.now()<Date.parse('2026-11-30T07:45:00+09:00'))item=['Visit Japan Web 등록 완료','출발 전 여권과 각자 QR 확인',guide+'#visit'];
     else if(date==='2026-11-30'&&m<645)item=['김해공항 주차 현황','P1·P2·P3 공식 실시간 현황 보기','https://www.airport.co.kr/gimhae/index.do'];
     else if(date==='2026-11-30'&&m<830)item=['김해공항 출국 안내','체크인·수하물 위탁부터 면세점까지',guide+'#gimhae'];
     else if(date==='2026-11-30'&&m>=970&&m<1090)item=['일본 입국 안내','Visit Japan Web QR과 여권 준비',guide+'#visit'];
