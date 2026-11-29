@@ -25,13 +25,13 @@
       ['화이트 일루미네이션','오도리공원의 겨울 조명과 뮌헨 크리스마스 마켓. 1일차는 날씨에 따라 선택합니다.','https://www.sapporo.travel/ko/event/event-list/sapporo_white_illumination/'],
       ['TV타워','오도리공원 동쪽의 전망대. 비 오는 날 저녁 방문 계획입니다.','https://www.tv-tower.co.jp/pricetime.html/'],
       ['준페이','비에이 투어 중 점심 예약 완료. 식사 시각과 메뉴는 예약 내역을 확인하세요.','https://experiences.myrealtrip.com/products/3417852'],
-      ['징기스칸','홋카이도식 양고기 구이. 식당과 4인 좌석은 아직 미예약입니다.','https://www.matsuo1956.jp/shop/susukino/'],
+      ['징기스칸','후우도 삿포로역 앞점. 예약 시각과 완료 여부는 확인 중입니다.','https://tabelog.com/kr/hokkaido/A0101/A010101/1028121/'],
       ['두대불전 관람','마코마나이 타키노 묘원의 대불을 관람합니다. 겨울 개방 10:00–15:00.','https://www.takinoreien.com/'],
       ['오타루 운하','오타루의 창고와 운하를 따라 걷는 야경 산책 구간입니다.','https://otaru.gr.jp/'],
       ['오타루 오르골당 본관','메르헨 교차로의 오르골 전문점. 09:00 개점.','https://www.otaru-orgel.co.jp/shop'],
       ['돈키호테에서 기념품','오타루역 맞은편 매장. 21:00 폐점.','https://www.donki.com/en/store/shop_detail.php?shop_id=268'],
       ['메가 돈키호테 삿포로','다누키코지 본점. 24시간 영업으로 안내됩니다.','https://www.donki.com/store/shop_detail.php?shop_id=555'],
-      ['스시 저녁','삿포로에서 스시 저녁을 먹을 계획입니다. 식당과 4인 좌석은 미예약입니다.','https://saikaku-tanukikoji.com/menu/'],
+      ['스시 저녁','네무로 하나마루 스텔라플레이스점은 매장 발권기로 대기 등록. 토리톤은 지점 미정.','https://www.sushi-hanamaru.com/store/details/s03.html'],
       ['오타루 일본식 저녁','오타루에서 정갈한 일본식 식사를 할 계획입니다. 식당은 미예약입니다.','https://otaru.gr.jp/']
     ];
     const tourPhoto='trip-assets/biei-course.jpg';
@@ -52,9 +52,7 @@
       '두대불전 관람':['https://magazine.sapporo.travel/uploads/2025/03/4.jpg','삿포로 관광 웹매거진 · 여름 촬영','https://magazine.sapporo.travel/article/scenery/'],
       '오타루 오르골당 본관':['https://japanshopping.org/assets/wpuploads/2017/08/041c8e89b678b46731ac2144bc87c2e7-920x596.jpg','Japan Shopping Now','https://japanshopping.org/search/shopping_articles/detail/21342'],
       '메가 돈키호테 삿포로':['https://prtimes.jp/i/19436/223/resize/d19436-223-460527-1.jpg','운영사 매장 소개','https://prtimes.jp/main/html/rd/p/000000223.000019436.html'],
-      '징기스칸':['https://www.matsuo1956.jp/shop/susukino/img/visual02.jpg','마쓰오 징기스칸 공식 · 후보','https://www.matsuo1956.jp/shop/susukino/'],
-      '스시 저녁':['https://ximg.retty.me/resize/s600x600/q80/das/-/retty/img_repo/2l/01/30364398.jpg','Retty 사이카쿠 방문 사진 · 후보','https://retty.me/area/PRE01/ARE164/SUB43804/100001558930/53510051/']
-      ,'크리스마스 트리':['https://daichi-trip.com/wp-content/uploads/2023/01/IMG_6810-1536x1024.jpg','HOKKAIDO LOG · 촬영 시점 계절 차이','https://daichi-trip.com/christmastree/']
+      '크리스마스 트리':['https://daichi-trip.com/wp-content/uploads/2023/01/IMG_6810-1536x1024.jpg','HOKKAIDO LOG · 촬영 시점 계절 차이','https://daichi-trip.com/christmastree/']
       ,'흰수염 폭포':['https://images.pexels.com/photos/31110867/pexels-photo-31110867.jpeg?auto=compress&cs=tinysrgb&w=1260','사진: 禮湘 石 · Pexels','https://www.pexels.com/photo/frozen-shirahige-waterfall-in-biei-hokkaido-winter-31110867/']
       ,'스나가와 하이웨이':['https://sunagawa-kankou.com/kankou/images/917721950737430dab844fd9714f118c.jpg','스나가와 관광협회 · 계절 사진','https://sunagawa-kankou.com/kankokyokai/2758/']
       ,'패치워크 로드':['https://sawayan1980.up.seesaa.net/image/20200227080759276.jpg','일본 여행기 · 겨울 사진','https://resshatabi.com/article/%E5%86%AC%E3%81%AE%E7%BE%8E%E7%91%9B-%E3%83%91%E3%83%83%E3%83%81%E3%83%AF%E3%83%BC%E3%82%AF%E3%81%AE%E8%B7%AF%E3%82%92%E5%BE%92%E6%AD%A9%E3%81%A7%E3%82%81%E3%81%90%E3%82%8B%E6%97%85%E3%80%80-6']
