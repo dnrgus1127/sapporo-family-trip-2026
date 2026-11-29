@@ -34,18 +34,41 @@
       ['스시 저녁','삿포로에서 스시 저녁을 먹을 계획입니다. 식당과 4인 좌석은 미예약입니다.','https://saikaku-tanukikoji.com/menu/'],
       ['오타루 일본식 저녁','오타루에서 정갈한 일본식 식사를 할 계획입니다. 식당은 미예약입니다.','https://otaru.gr.jp/']
     ];
+    const tourPhoto='trip-assets/biei-course.jpg';
+    const morePlaces=[
+      ['스나가와 하이웨이','투어 첫 휴게소. 약 20분 휴식.'],
+      ['패치워크 로드','비에이의 설경을 버스 차창으로 감상합니다.'],
+      ['비에이역·준페이','비에이 마을에서 자유 점심. 준페이 예약 완료.'],
+      ['크리스마스 트리','설원 위 외로운 나무를 보는 사진 명소.'],
+      ['탁진관','자작나무 숲과 사진 갤러리 주변을 방문합니다.'],
+      ['사계채의 언덕','겨울 설경과 눈썰매 체험을 즐길 수 있는 곳.'],
+      ['흰수염 폭포','푸른 비에이강으로 떨어지는 폭포.']
+    ];
+    morePlaces.forEach(([key,desc],i)=>places.unshift([key,desc,'https://experiences.myrealtrip.com/products/3417852',tourPhoto,[405,475,545,615,685,755,825][i]]));
+    const images={
+      '화이트 일루미네이션':['https://sapporotravel.s3-ap-northeast-1.amazonaws.com/st/ph/img/1e8e3f954a9bc448fbfc30506b92091f-preview.jpg','삿포로 관광 사진 라이브러리','https://www.sapporo.travel/sightseeing.photolibrary/area/area01/5478/'],
+      '오타루 운하':['https://www.visit-hokkaido.jp/lsc/upfile/spot/0001/0040/10040_4_l.jpg','홋카이도 공식 관광 사이트','https://www.visit-hokkaido.jp/tw/spot/detail_10040.html'],
+      'TV타워':['https://www.sapporo.travel/cms/wp-content/uploads/2024/01/20150828010-scaled.jpg','삿포로 관광협회','https://www.sapporo.travel/en/night-view-guide/spot/tvtower/'],
+      '두대불전 관람':['https://magazine.sapporo.travel/uploads/2025/03/4.jpg','삿포로 관광 웹매거진 · 여름 촬영','https://magazine.sapporo.travel/article/scenery/'],
+      '오타루 오르골당 본관':['https://japanshopping.org/assets/wpuploads/2017/08/041c8e89b678b46731ac2144bc87c2e7-920x596.jpg','Japan Shopping Now','https://japanshopping.org/search/shopping_articles/detail/21342'],
+      '메가 돈키호테 삿포로':['https://prtimes.jp/i/19436/223/resize/d19436-223-460527-1.jpg','운영사 매장 소개','https://prtimes.jp/main/html/rd/p/000000223.000019436.html'],
+      '징기스칸':['https://www.matsuo1956.jp/shop/susukino/img/visual02.jpg','마쓰오 징기스칸 공식 · 후보','https://www.matsuo1956.jp/shop/susukino/'],
+      '스시 저녁':['https://ximg.retty.me/resize/s600x600/q80/das/-/retty/img_repo/2l/01/30364398.jpg','Retty 사이카쿠 방문 사진 · 후보','https://retty.me/area/PRE01/ARE164/SUB43804/100001558930/53510051/']
+    };
     rows.flat().forEach(({row,activity})=>{
       const place=places.find(([key])=>activity.includes(key)); if(!place)return;
       const cell=row.cells[1],detail=document.createElement('details'),summary=document.createElement('summary');
-      summary.textContent='장소 정보 보기'; detail.append(summary);
+      summary.textContent='상세'; detail.append(summary);
       const p=document.createElement('p');p.textContent=place[1];
       const a=document.createElement('a');a.href=place[2];a.textContent='공식 안내';a.target='_blank';a.rel='noopener';
+      const photo=place[3]?[place[3],'사용자 제공 투어 안내',place[2]]:images[place[0]];
+      if(photo){const fig=document.createElement('figure'),cap=document.createElement('figcaption'),src=document.createElement('a');let img;if(place[4]){img=document.createElement('div');img.className='tour-photo';img.setAttribute('role','img');img.setAttribute('aria-label',place[0]+' 투어 안내 사진');img.style.backgroundImage=`url("${photo[0]}")`;img.style.backgroundPosition=`35% ${(place[4]/1220*100).toFixed(2)}%`}else{img=document.createElement('img');img.src=photo[0];img.alt=place[0]+' 안내 사진';img.loading='lazy'}src.href=photo[2];src.textContent=photo[1];src.target='_blank';src.rel='noopener';cap.append('사진: ',src);fig.append(img,cap);detail.append(fig)}
       detail.append(p,a);cell.append(detail);
-      const timeButton=document.createElement('button');
-      timeButton.type='button';timeButton.className='time-detail-button';timeButton.textContent=row.cells[0].textContent.trim();
-      timeButton.setAttribute('aria-label',timeButton.textContent+' 장소 정보 펼치기');
-      timeButton.addEventListener('click',()=>{detail.open=!detail.open;timeButton.setAttribute('aria-expanded',String(detail.open))});
-      timeButton.setAttribute('aria-expanded','false');row.cells[0].replaceChildren(timeButton);
+      row.classList.add('place-row');row.tabIndex=0;row.setAttribute('role','button');row.setAttribute('aria-expanded','false');row.setAttribute('aria-label',activity+' 상세 펼치기');
+      const toggle=()=>{detail.open=!detail.open;row.setAttribute('aria-expanded',String(detail.open))};
+      row.addEventListener('click',e=>{if(!e.target.closest('a,details,button'))toggle()});
+      row.addEventListener('keydown',e=>{if(e.target===row&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle()}});
+      detail.addEventListener('toggle',()=>row.setAttribute('aria-expanded',String(detail.open)));
     });
     status.className='live-status';status.setAttribute('aria-live','polite');status.setAttribute('aria-label','지금과 다음 일정');
     tabs.className='day-tabs';tabs.setAttribute('aria-label','날짜 선택');
@@ -72,8 +95,9 @@
       if(beforeStart){
         const remaining=Math.max(0,Math.ceil((Date.parse('2026-11-30T07:45:00+09:00')-Date.now())/1000));
         const days=Math.floor(remaining/86400),hours=Math.floor(remaining%86400/3600),minutes=Math.floor(remaining%3600/60),seconds=remaining%60;
-        now=`여행 시작까지 ${days}일 ${hours}시간 ${minutes}분 ${seconds}초 전`;
-        next='11/30 07:45 대구 출발 목표 · 일본·한국 같은 시각';
+        now=`${days}|${String(hours).padStart(2,'0')}|${String(minutes).padStart(2,'0')}|${String(seconds).padStart(2,'0')}`;
+        heading='DEPARTURE COUNTDOWN';
+        next='';
       }
       if(today>=0&&!beforeStart){
         const entries=rows[today],n=entries.findIndex(x=>x.start>c.minutes);
@@ -88,8 +112,10 @@
       }else if(c.date>dates[3]){now='여행 일정이 종료됐습니다.';next='다음 일정 없음'}
       const strong=document.createElement('strong'),span=document.createElement('span'),small=document.createElement('small'),em=document.createElement('em');
       strong.textContent=heading;span.textContent=now;small.textContent=next;
+      status.classList.toggle('countdown-mode',beforeStart);
+      if(beforeStart){span.className='countdown-digits';span.textContent='';now.split('|').forEach((n,i)=>{const part=document.createElement('span'),num=document.createElement('b'),unit=document.createElement('small');num.textContent=n;unit.textContent=['DAYS','HRS','MIN','SEC'][i];part.append(num,unit);span.append(part)});em.textContent=''}
       em.textContent=today>=0&&selected!==today?`${selected+1}일차를 보는 중 · 현재 일정은 ${today+1}일차`:'표의 시각은 계획입니다. 실제 운행은 현장에서 확인하세요.';
-      status.replaceChildren(strong,span,small,em);
+      status.replaceChildren(...(beforeStart?[strong,span]:[strong,span,small,em]));
     }
     render();setInterval(render,1000);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
