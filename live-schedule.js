@@ -25,7 +25,7 @@
       ['화이트 일루미네이션','오도리공원의 겨울 조명과 뮌헨 크리스마스 마켓. 1일차는 날씨에 따라 선택합니다.','https://www.sapporo.travel/ko/event/event-list/sapporo_white_illumination/'],
       ['TV타워','오도리공원 동쪽의 전망대. 비 오는 날 저녁 방문 계획입니다.','https://www.tv-tower.co.jp/pricetime.html/'],
       ['준페이','비에이 투어 중 점심 예약 완료. 식사 시각과 메뉴는 예약 내역을 확인하세요.','https://experiences.myrealtrip.com/products/3417852'],
-      ['징기스칸','후우도 삿포로역 앞점. 예약 시각과 완료 여부는 확인 중입니다.','https://tabelog.com/kr/hokkaido/A0101/A010101/1028121/'],
+      ['징기스칸','후우도 삿포로역 앞점. 화요일 19:15 타베로그 예약 완료.','https://tabelog.com/kr/hokkaido/A0101/A010101/1028121/'],
       ['두대불전 관람','마코마나이 타키노 묘원의 대불을 관람합니다. 겨울 개방 10:00–15:00.','https://www.takinoreien.com/'],
       ['오타루 운하','오타루의 창고와 운하를 따라 걷는 야경 산책 구간입니다.','https://otaru.gr.jp/'],
       ['오타루 오르골당 본관','메르헨 교차로의 오르골 전문점. 09:00 개점.','https://www.otaru-orgel.co.jp/shop'],
