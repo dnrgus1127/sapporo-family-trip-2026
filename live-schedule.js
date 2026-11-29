@@ -54,6 +54,8 @@
       '메가 돈키호테 삿포로':['https://prtimes.jp/i/19436/223/resize/d19436-223-460527-1.jpg','운영사 매장 소개','https://prtimes.jp/main/html/rd/p/000000223.000019436.html'],
       '징기스칸':['https://www.matsuo1956.jp/shop/susukino/img/visual02.jpg','마쓰오 징기스칸 공식 · 후보','https://www.matsuo1956.jp/shop/susukino/'],
       '스시 저녁':['https://ximg.retty.me/resize/s600x600/q80/das/-/retty/img_repo/2l/01/30364398.jpg','Retty 사이카쿠 방문 사진 · 후보','https://retty.me/area/PRE01/ARE164/SUB43804/100001558930/53510051/']
+      ,'크리스마스 트리':['https://daichi-trip.com/wp-content/uploads/2023/01/IMG_6810-1536x1024.jpg','HOKKAIDO LOG · 촬영 시점 계절 차이','https://daichi-trip.com/christmastree/']
+      ,'흰수염 폭포':['https://i0.wp.com/www.curtislabtw.com/wp-content/uploads/2023/03/2023-03-01-13.04.51.jpg?ssl=1&w=1000','여행 후기 사진','https://www.curtislabtw.com/%E7%BE%8E%E7%91%9B%E6%99%AF%E9%BB%9E/']
     };
     rows.flat().forEach(({row,activity})=>{
       const place=places.find(([key])=>activity.includes(key)); if(!place)return;
@@ -61,10 +63,11 @@
       summary.textContent='상세'; detail.append(summary);
       const p=document.createElement('p');p.textContent=place[1];
       const a=document.createElement('a');a.href=place[2];a.textContent='공식 안내';a.target='_blank';a.rel='noopener';
-      const photo=place[3]?[place[3],'사용자 제공 투어 안내',place[2]]:images[place[0]];
-      if(photo){const fig=document.createElement('figure'),cap=document.createElement('figcaption'),src=document.createElement('a');let img;if(place[4]){img=document.createElement('div');img.className='tour-photo';img.setAttribute('role','img');img.setAttribute('aria-label',place[0]+' 투어 안내 사진');img.style.backgroundImage=`url("${photo[0]}")`;img.style.backgroundPosition=`35% ${(place[4]/1220*100).toFixed(2)}%`}else{img=document.createElement('img');img.src=photo[0];img.alt=place[0]+' 안내 사진';img.loading='lazy'}src.href=photo[2];src.textContent=photo[1];src.target='_blank';src.rel='noopener';cap.append('사진: ',src);fig.append(img,cap);detail.append(fig)}
+      const photo=images[place[0]]||(place[3]?[place[3],'사용자 제공 투어 안내',place[2]]:null);
+      if(photo){const fig=document.createElement('figure'),cap=document.createElement('figcaption'),src=document.createElement('a');let img;const tourCrop=()=>{const v=document.createElement('div');v.className='tour-photo';v.setAttribute('role','img');v.setAttribute('aria-label',place[0]+' 투어 안내 사진');v.style.backgroundImage=`url("${tourPhoto}")`;v.style.backgroundPosition=`35% ${(place[4]/1220*100).toFixed(2)}%`;return v};if(place[4]&&!images[place[0]])img=tourCrop();else{img=document.createElement('img');img.alt=place[0]+' 안내 사진';img.loading='lazy';img.addEventListener('error',()=>{if(place[4]){img.replaceWith(tourCrop());src.textContent='사용자 제공 투어 안내';src.href=place[2]}else{img.remove();src.textContent='사진 원본에서 보기'}});img.src=photo[0]}src.href=photo[2];src.textContent=photo[1];src.target='_blank';src.rel='noopener';cap.append('사진: ',src);fig.append(img,cap);detail.append(fig)}
       detail.append(p,a);cell.append(detail);
       row.classList.add('place-row');row.tabIndex=0;row.setAttribute('role','button');row.setAttribute('aria-expanded','false');row.setAttribute('aria-label',activity+' 상세 펼치기');
+      const hint=document.createElement('span');hint.className='place-hint';hint.setAttribute('aria-hidden','true');hint.innerHTML=photo?'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m5 18 5-5 3 3 2-2 4 4"/></svg>':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/></svg>';cell.insertBefore(hint,detail);
       const toggle=()=>{detail.open=!detail.open;row.setAttribute('aria-expanded',String(detail.open))};
       row.addEventListener('click',e=>{if(!e.target.closest('a,details,button'))toggle()});
       row.addEventListener('keydown',e=>{if(e.target===row&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle()}});
@@ -72,7 +75,8 @@
     });
     status.className='live-status';status.setAttribute('aria-live','polite');status.setAttribute('aria-label','지금과 다음 일정');
     tabs.className='day-tabs';tabs.setAttribute('aria-label','날짜 선택');
-    toolbar.after(status);main.prepend(tabs);
+    const context=document.createElement('aside');context.className='context-guide';context.hidden=true;
+    toolbar.after(status);main.prepend(tabs);status.after(context);
     let selected=-1,lastDate='';
     const buttons=dates.map((_,i)=>{
       const b=document.createElement('button');b.type='button';
@@ -92,6 +96,15 @@
       rows.flat().forEach(x=>x.row.classList.remove('is-current'));
       let heading=`일본 ${c.date.slice(5)} ${c.label}`,now='여행 전입니다.',next='다음: 11/30 첫 일정';
       const beforeStart=Date.now()<Date.parse('2026-11-30T07:45:00+09:00');
+      let suggestion=null;
+      const guide='삿포로_가족여행_입국_면세_가이드.html';
+      if(beforeStart)suggestion=['출발 전 · Visit Japan Web 등록','여권 4개와 입국 QR을 미리 확인하세요.',guide+'#visit'];
+      else if(c.date==='2026-11-30'&&c.minutes<645)suggestion=['김해공항 주차 현황','출발 전 P1·P2·P3 주차 가능 대수를 확인하세요.','https://www.airport.co.kr/gimhae/index.do'];
+      else if(c.date==='2026-11-30'&&c.minutes<830)suggestion=['김해공항 출국 안내','체크인·수하물 위탁부터 면세점까지 순서 보기',guide+'#gimhae'];
+      else if(c.date==='2026-11-30'&&c.minutes>=970&&c.minutes<1090)suggestion=['일본 입국 안내','Visit Japan Web QR과 여권을 준비하세요.',guide+'#visit'];
+      else if(c.date==='2026-12-03'&&c.minutes>=840&&c.minutes<1030)suggestion=['신치토세공항 · 출국과 면세','면세 확인과 수하물 위탁 순서 보기',guide+'#airport'];
+      const key=suggestion?.[0]||'';
+      if(context.dataset.current!==key){context.dataset.current=key;context.replaceChildren();context.hidden=!suggestion;if(suggestion){const a=document.createElement('a'),b=document.createElement('b'),p=document.createElement('span');a.href=suggestion[2];b.textContent=suggestion[0];p.textContent=suggestion[1]+'  →';a.append(b,p);context.append(a)}}
       if(beforeStart){
         const remaining=Math.max(0,Math.ceil((Date.parse('2026-11-30T07:45:00+09:00')-Date.now())/1000));
         const days=Math.floor(remaining/86400),hours=Math.floor(remaining%86400/3600),minutes=Math.floor(remaining%3600/60),seconds=remaining%60;
