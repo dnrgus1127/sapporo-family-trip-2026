@@ -172,9 +172,11 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 .budget-gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#f5f8f6;color:#223e30}
 .budget-unlocked .budget-gate{display:none!important}.budget-lock-card{width:100%;max-width:390px;padding:30px 26px;background:white;border:1px solid #d5e2da;border-radius:14px;box-shadow:0 8px 28px #25433312}
 .budget-lock-card h1{margin:0 0 5px;font-size:25px}.budget-lock-card p{margin:0 0 20px;color:#64766b;font-size:14px}.budget-lock-card label{display:block;font-weight:700;margin-bottom:6px}.budget-lock-card input{width:100%;height:48px;padding:8px 12px;border:1px solid #a9bbb0;border-radius:6px;font-size:18px;letter-spacing:.2em}.budget-lock-card button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:6px;background:#315b46;color:white;font-size:16px;font-weight:700}.budget-lock-card .budget-error{min-height:1.5em;margin:8px 0;color:#a52c27;font-size:13px}.budget-lock-card a{color:#315b46;font-size:14px}@media print{.budget-gate{display:none}}
-</style><link rel="stylesheet" href="accessibility.css?v=1"><script src="accessibility.js?v=1"></script><link rel="stylesheet" href="offline.css?v=1"><script src="offline.js?v=1" defer></script></head><body><div class="budget-gate"><div class="budget-lock-card"><h1>예산 페이지</h1><p>비밀번호를 입력해 주세요.</p><form id="budget-lock-form"><label for="budget-password">비밀번호</label><input id="budget-password" type="password" inputmode="numeric" autocomplete="off" maxlength="4" required><button type="submit">확인</button><p class="budget-error" role="alert"></p></form><a href="삿포로_가족여행_가이드북.html">← 가이드북으로 돌아가기</a></div></div><header><h1>여행 예산</h1><p>2026년 11월 30일–12월 3일 · 4인 가족 · 2026년 12월 1일 기준</p></header>
+</style><link rel="stylesheet" href="accessibility.css?v=1"><script src="accessibility.js?v=1"></script><link rel="stylesheet" href="offline.css?v=1"><link rel="stylesheet" href="receipts.css?v=1"><script src="offline.js?v=1" defer></script></head><body><div class="budget-gate"><div class="budget-lock-card"><h1>예산 페이지</h1><p>비밀번호를 입력해 주세요.</p><form id="budget-lock-form"><label for="budget-password">비밀번호</label><input id="budget-password" type="password" inputmode="numeric" autocomplete="off" maxlength="4" required><button type="submit">확인</button><p class="budget-error" role="alert"></p></form><a href="삿포로_가족여행_가이드북.html">← 가이드북으로 돌아가기</a></div></div><header><h1>여행 예산</h1><p>2026년 11월 30일–12월 3일 · 4인 가족 · 2026년 12월 1일 기준</p></header>
 <nav class="toolbar" aria-label="여행 페이지"><a href="삿포로_가족여행_가이드북.html">가이드북</a><a href="삿포로_가족여행_일정표.html">날짜별 일정</a><a href="삿포로_가족여행_체크리스트.html">준비·짐</a><a href="삿포로_가족여행_입국_면세_가이드.html">입국·면세 가이드</a><a href="삿포로_가족여행_일본어.html">여행 일본어</a><a href="삿포로_가족여행_예산.html" class="active">예산</a><button type="button" onclick="window.print()">인쇄/PDF</button></nav>
 <main>
+<nav class="budget-tabs" aria-label="예산 화면"><a id="tab-overview" href="#overview" aria-current="page">예산 현황</a><a id="tab-receipts" href="#receipts">영수증</a></nav>
+<div id="budget-overview" class="budget-panel" aria-labelledby="tab-overview">
 <p class="budget-intro">4인 가족 여행 예산입니다. 확인된 지출은 결제 완료로 표시했습니다. 출발 전 항목 중 일부는 대략 금액이며, 환전한 엔화는 보유 현금으로 지출 합계에 더하지 않습니다.</p>
 <div class="summary"><div><span>출발 전</span><strong id="sum-before">—</strong></div><div><span>원화 지출</span><strong id="sum-domestic">—</strong></div><div><span>엔화 지출</span><strong id="sum-japan">—</strong><small id="sum-japan-krw">—</small></div><div><span>전체 예산</span><strong id="sum-all">—</strong></div></div>
 <p class="small" style="margin:12px 0 0">환산 기준 100엔당 840원 · 환전 보유 현금 150,000엔</p>
@@ -190,10 +192,9 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 <tr data-group="d1" data-amount="4920"><td data-cell="항목">JR 신치토세공항 → 삿포로 · 4인 자유석</td><td data-cell="금액">4,920엔</td><td data-cell="결제 상태"><strong class="paid-status">발권 완료</strong></td><td data-cell="기준">11/30 17:06 출발편 · 자유석 1인 1,230엔 × 4명 · 사용자 제공</td></tr>
 <tr data-group="d1" data-amount="630"><td data-cell="항목">지하철 삿포로역 → 오도리역 · 3명</td><td data-cell="금액">630엔</td><td data-cell="결제 상태"><strong class="paid-status">지출 완료</strong></td><td data-cell="기준">11/30 · 1인 210엔 × 3명 · 사용자 제공</td></tr>
 <tr data-group="d1" data-amount="2400"><td data-cell="항목">삿포로 숙박비 · 현장 지출</td><td data-cell="금액">2,400엔</td><td data-cell="결제 상태"><strong class="paid-status">지출 완료</strong></td><td data-cell="기준">11/30 · 사용자 제공 · 출발 전 숙박 예산 630,000원과 별도 결제인지 확인 필요</td></tr>
-<tr data-group="d1" data-amount="20097"><td data-cell="항목">토리톤 스시</td><td data-cell="금액">20,097엔</td><td data-cell="결제 상태"><strong class="paid-status">지출 완료</strong></td><td data-cell="기준">11/30 · 사용자 제공</td></tr>
+<tr data-group="d1" data-amount="20097"><td data-cell="항목">토리톤 기타8조 고세이점 · 4인</td><td data-cell="금액">20,097엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">11/30 20:58 · 영수증 텍스트 제공 · <a href="#receipts">영수증 보기</a></td></tr>
 <tr data-group="d1" data-amount="1243"><td data-cell="항목">편의점</td><td data-cell="금액">1,243엔</td><td data-cell="결제 상태"><strong class="paid-status">지출 완료</strong></td><td data-cell="기준">11/30 · 사용자 제공</td></tr>
 <tr data-group="d1" data-amount="630"><td data-cell="항목">지하철 오도리역 → 삿포로역</td><td data-cell="금액">630엔</td><td data-cell="결제 상태"><strong class="paid-status">지출 완료</strong></td><td data-cell="기준">11/30 · 총액 630엔 · 사용자 제공</td></tr>
-<tr data-group="d1" data-amount="5491"><td data-cell="항목">이자카야</td><td data-cell="금액">5,491엔</td><td data-cell="결제 상태"><strong class="paid-status">지출 완료</strong></td><td data-cell="기준">11/30 · 사용자 제공</td></tr>
 <tr data-group="d1" data-amount="691"><td data-cell="항목">편의점 · 추가 구매</td><td data-cell="금액">691엔</td><td data-cell="결제 상태"><strong class="paid-status">지출 완료</strong></td><td data-cell="기준">11/30 · 기존 1,243엔 구매와 별도 · 사용자 제공</td></tr>
 </tbody></table></section>
 <section class="budget-section" id="d1krw" data-section="d1krw" data-currency="KRW"><div class="section-head"><h2>11/30 월 · 원화 지출</h2><span class="subtotal" id="subtotal-d1krw">—</span></div><p>식비·택시</p><table class="budget-table"><thead><tr><th>항목</th><th>금액</th><th>결제 상태</th><th>기준·출처</th></tr></thead><tbody>
@@ -201,11 +202,55 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 <tr data-group="d1krw" data-amount="10600"><td data-cell="항목">투썸플레이스 아이스 아메리카노 2잔</td><td data-cell="금액">10,600원</td><td data-cell="결제 상태"><strong class="paid-status">결제 완료</strong></td><td data-cell="기준">11/30 12:26 · 사용자 제공 · 1잔당 5,300원</td></tr>
 <tr data-group="d1krw" data-amount="22000"><td data-cell="항목">택시비</td><td data-cell="금액">22,000원</td><td data-cell="결제 상태"><strong class="paid-status">지출 완료</strong></td><td data-cell="기준">11/30 · 사용자 제공</td></tr>
 </tbody></table></section>
-<section class="budget-section" id="d2" data-section="d2" data-currency="JPY"><div class="section-head"><h2>12/1 화 · 엔화 지출</h2><span class="subtotal" id="subtotal-d2">—</span></div><p>우산·투어 집합 이동</p><table class="budget-table"><thead><tr><th>항목</th><th>금액</th><th>결제 상태</th><th>기준·출처</th></tr></thead><tbody>
+<section class="budget-section" id="d2" data-section="d2" data-currency="JPY"><div class="section-head"><h2>12/1 화 · 엔화 지출</h2><span class="subtotal" id="subtotal-d2">—</span></div><p>이자카야·우산·투어 집합 이동</p><table class="budget-table"><thead><tr><th>항목</th><th>금액</th><th>결제 상태</th><th>기준·출처</th></tr></thead><tbody>
+<tr data-group="d2" data-amount="5491"><td data-cell="항목">이자카야 후지산 · 3인</td><td data-cell="금액">5,491엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 00:22 · 소비세 포함 · 영수증 텍스트 제공 · <a href="#receipts">영수증 보기</a></td></tr>
 <tr data-group="d2" data-amount="2200" data-estimated="true"><td data-cell="항목">우산 구매</td><td data-cell="금액">약 2,200엔</td><td data-cell="결제 상태"><strong class="paid-status">결제 완료</strong></td><td data-cell="기준">12/1 아침 · 누나 카드 · 정확한 결제액 확인 필요 · 사용자 제공</td></tr>
 <tr data-group="d2" data-amount="630"><td data-cell="항목">지하철 · 비에이 투어 집합 이동 · 3명</td><td data-cell="금액">630엔</td><td data-cell="결제 상태"><strong class="paid-status">지출 완료</strong></td><td data-cell="기준">12/1 · 1인 210엔 × 3명 · 누나는 기존 교통카드 사용(사용액 미상, 합계 제외) · 사용자 제공</td></tr>
 </tbody></table></section>
 <section class="budget-notes"><h2>계산 기준</h2><p>출발 전 숙소·보험 금액은 제공받은 대략 금액입니다. 원화 지출은 그대로 합산하고, 엔화 지출은 100엔당 840원으로 환산합니다. 12/1 우산값은 약 2,200엔으로 전체 합계도 잠정 금액입니다. 누나의 기존 교통카드 사용액은 확인 전까지 합계에 포함하지 않습니다.</p></section>
+</div>
+<section id="budget-receipts" class="budget-panel" aria-labelledby="tab-receipts" hidden>
+<p class="receipts-intro">제공받은 영수증 텍스트를 옮겨 적었습니다. 두 건은 예산 현황의 지출에 이미 포함돼 있으며, 이 화면에서 다시 합산하지 않습니다.</p>
+<div class="receipts-grid">
+<article class="receipt-paper" aria-label="토리톤 스시 영수증">
+<div class="receipt-kicker">SAPPORO · RECEIPT 01</div>
+<h2>토리톤 기타8조 고세이점</h2>
+<p class="receipt-meta">2026.11.30 20:58 · 4인</p>
+<hr class="receipt-rule">
+<div class="receipt-row"><span>흰색 접시 × 4</span><b>¥520</b></div>
+<div class="receipt-row"><span>파란색 접시 × 2</span><b>¥360</b></div>
+<div class="receipt-row"><span>초록색 접시 × 2</span><b>¥460</b></div>
+<div class="receipt-row"><span>주황색 접시 × 11</span><b>¥2,970</b></div>
+<div class="receipt-row"><span>빨간색 접시 × 14</span><b>¥5,040</b></div>
+<div class="receipt-row"><span>금색 접시 × 8</span><b>¥3,520</b></div>
+<div class="receipt-row"><span>검은색 접시 × 10</span><b>¥5,400</b></div>
+<hr class="receipt-rule">
+<div class="receipt-row tax"><span>소비세</span><b>¥1,827</b></div>
+<div class="receipt-row total"><span>합계</span><b>¥20,097</b></div>
+<p class="receipt-foot">현금 결제 · ご利用ありがとうございました</p>
+</article>
+<article class="receipt-paper" aria-label="이자카야 후지산 영수증">
+<div class="receipt-kicker">SAPPORO · RECEIPT 02</div>
+<h2>이자카야 후지산</h2>
+<p class="receipt-meta">2026.12.01 00:22 · 3인</p>
+<hr class="receipt-rule">
+<div class="receipt-row"><span>사과 사와</span><b>¥450</b></div>
+<div class="receipt-row"><span>오토코야마 특별준마이 사케</span><b>¥890</b></div>
+<div class="receipt-row"><span>자릿세 · 3인</span><b>¥1,170</b></div>
+<div class="receipt-row"><span>오뎅 무</span><b>¥250</b></div>
+<div class="receipt-row"><span>오뎅 닭 연골 꼬치</span><b>¥290</b></div>
+<div class="receipt-row"><span>츠쿠네</span><b>¥256</b></div>
+<div class="receipt-row"><span>닭똥집 꼬치</span><b>¥215</b></div>
+<div class="receipt-row"><span>치킨 난반</span><b>¥790</b></div>
+<div class="receipt-row"><span>고구마 소주 · 2잔</span><b>¥1,180</b></div>
+<hr class="receipt-rule">
+<div class="receipt-row tax"><span>소비세</span><b>포함</b></div>
+<div class="receipt-row total"><span>합계</span><b>¥5,491</b></div>
+<p class="receipt-foot">현금 결제 · ご利用ありがとうございました</p>
+</article>
+</div>
+<div class="receipt-summary"><span>영수증 2건 · 현금 결제 합계</span><strong>¥25,588</strong></div>
+</section>
 </main>
 <script>(function(){
 const fmt=(amount,currency)=>new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0}).format(Math.round(amount))+(currency==='JPY'?'엔':'원');
@@ -226,4 +271,15 @@ document.getElementById('sum-domestic').textContent=fmt(domestic,'KRW');
 document.getElementById('sum-japan').textContent=(document.querySelector('[data-estimated="true"]')?'약 ':'')+fmt(japan,'JPY');
 document.getElementById('sum-japan-krw').textContent='환산 '+(document.querySelector('[data-estimated="true"]')?'약 ':'')+fmt(japan*840/100,'KRW');
 document.getElementById('sum-all').textContent=(document.querySelector('[data-estimated="true"]')?'약 ':'')+fmt(before+domestic+after+japan*840/100,'KRW');
+function showBudgetTab(){
+ const receipts=location.hash==='#receipts';
+ document.getElementById('budget-overview').hidden=receipts;
+ document.getElementById('budget-receipts').hidden=!receipts;
+ for(const [id,active] of [['tab-overview',!receipts],['tab-receipts',receipts]]){
+  const tab=document.getElementById(id);
+  if(active)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');
+ }
+}
+window.addEventListener('hashchange',showBudgetTab);
+showBudgetTab();
 })();</script><script>document.getElementById('budget-lock-form').addEventListener('submit',function(event){event.preventDefault();const input=document.getElementById('budget-password');if(input.value==='1122'){document.documentElement.classList.add('budget-unlocked');input.value='';document.querySelector('main')?.focus()}else{document.querySelector('.budget-error').textContent='비밀번호가 맞지 않습니다. 다시 입력해 주세요.';input.value='';input.focus()}});</script></body></html>
