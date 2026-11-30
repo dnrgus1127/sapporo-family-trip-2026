@@ -2,6 +2,13 @@
 .budget-tabs a{display:inline-block;padding:10px 14px;color:#596460;text-decoration:none;font-weight:700;border-bottom:3px solid transparent}
 .budget-tabs a[aria-current="page"]{color:#245c43;border-bottom-color:#245c43}
 .budget-panel[hidden]{display:none!important}
+.funds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 10px}
+.fund-card{display:grid;gap:5px;min-width:0;padding:16px 18px;border:1px solid #cbd8ce;border-radius:10px;background:#f4f8f4}
+.fund-card.wallet{border-color:#d6d9df;background:#f5f7fa}
+.fund-card span{font-size:12px;font-weight:700;color:#53645a}
+.fund-card strong{font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.fund-card small{font-size:11px;color:#59665d}
+.funds-note{font-size:12px;color:#53645a;margin:0 0 8px}
 .receipts-intro{color:#596460;font-size:13px;margin:0 0 22px}
 .receipts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
 .receipt-paper{position:relative;min-width:0;padding:25px 22px 28px;background:#fffdf8;color:#282923;border:1px solid #d8d4ca;box-shadow:0 8px 22px #19231c18;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,"Apple SD Gothic Neo","Malgun Gothic",monospace;font-variant-numeric:tabular-nums}
@@ -16,6 +23,6 @@
 .receipt-foot{margin:15px 0 0;text-align:center;color:#5b625a;font-size:11px;letter-spacing:.06em}
 .receipt-summary{margin:30px 0 4px;padding:15px 18px;border-top:2px solid #263d35;border-bottom:1px solid #cfd3d5;display:flex;justify-content:space-between;gap:16px;font-size:14px}
 .receipt-summary strong{font-size:18px;white-space:nowrap}
-@media(max-width:780px){.receipts-grid{grid-template-columns:1fr;gap:26px}.receipt-paper{max-width:440px;margin:0 auto;width:100%}.receipt-summary{align-items:center}}
+@media(max-width:780px){.funds-grid{grid-template-columns:1fr}.receipts-grid{grid-template-columns:1fr;gap:26px}.receipt-paper{max-width:440px;margin:0 auto;width:100%}.receipt-summary{align-items:center}}
 @media(max-width:420px){.receipt-paper{padding:23px 17px 26px}.receipt-row{gap:7px;font-size:12px}.receipt-row.total{font-size:15px}.receipt-row.total b{font-size:18px}}
 @media print{.budget-tabs{display:none}.budget-panel[hidden]{display:block!important}.receipts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10mm}.receipt-paper{box-shadow:none;break-inside:avoid}.receipt-summary{break-inside:avoid}}
