@@ -31,7 +31,7 @@
       ['오타루 오르골당 본관','메르헨 교차로의 오르골 전문점. 09:00 개점.','https://www.otaru-orgel.co.jp/shop'],
       ['돈키호테에서 기념품','오타루역 맞은편 매장. 21:00 폐점.','https://www.donki.com/en/store/shop_detail.php?shop_id=268'],
       ['메가 돈키호테 삿포로','다누키코지 본점. 24시간 영업으로 안내됩니다.','https://www.donki.com/store/shop_detail.php?shop_id=555'],
-      ['스시 저녁','네무로 하나마루 스텔라플레이스점은 매장 발권기로 대기 등록. 토리톤은 지점 미정.','https://www.sushi-hanamaru.com/store/details/s03.html'],
+      ['스시 저녁','누나가 네무로 하나마루 스텔라플레이스점과 토리톤 기타8조점에서 현장 대기 접수를 시도합니다. 접수·좌석은 미확정.','https://www.sushi-hanamaru.com/store/details/s03.html'],
       ['오타루 일본식 저녁','오타루에서 정갈한 일본식 식사를 할 계획입니다. 식당은 미예약입니다.','https://otaru.gr.jp/']
     ];
     const tourPhoto='trip-assets/biei-course.jpg';
