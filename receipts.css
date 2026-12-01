@@ -13,6 +13,8 @@
 .receipts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
 .receipt-paper{position:relative;min-width:0;padding:25px 22px 28px;background:#fffdf8;color:#282923;border:1px solid #d8d4ca;box-shadow:0 8px 22px #19231c18;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,"Apple SD Gothic Neo","Malgun Gothic",monospace;font-variant-numeric:tabular-nums}
 .receipt-paper:after{content:"";position:absolute;left:-1px;right:-1px;bottom:-10px;height:10px;background:linear-gradient(135deg,#fffdf8 25%,transparent 25%) -5px 0/10px 10px,linear-gradient(225deg,#fffdf8 25%,transparent 25%) -5px 0/10px 10px;filter:drop-shadow(0 1px 0 #d8d4ca)}
+.receipt-paper.reconstructed{background:#fbf8ee;border-color:#c9bfa7}
+.receipt-paper.reconstructed:after{background:linear-gradient(135deg,#fbf8ee 25%,transparent 25%) -5px 0/10px 10px,linear-gradient(225deg,#fbf8ee 25%,transparent 25%) -5px 0/10px 10px}
 .receipt-kicker{text-align:center;font-size:10px;letter-spacing:.24em;color:#77756d}
 .receipt-paper h2{margin:7px 0 2px;font-size:19px;line-height:1.35;text-align:center;letter-spacing:-.04em}
 .receipt-meta{text-align:center;color:#6a6b65;font-size:11px;margin:0 0 19px}
