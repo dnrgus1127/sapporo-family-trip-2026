@@ -23,6 +23,7 @@
 .receipt-foot{margin:15px 0 0;text-align:center;color:#5b625a;font-size:11px;letter-spacing:.06em}
 .receipt-summary{margin:30px 0 4px;padding:15px 18px;border-top:2px solid #263d35;border-bottom:1px solid #cfd3d5;display:flex;justify-content:space-between;gap:16px;font-size:14px}
 .receipt-summary strong{font-size:18px;white-space:nowrap}
+.receipt-summary small{display:inline-block;margin-top:5px;color:#596460;font-size:11px;font-weight:400}
 @media(max-width:780px){.funds-grid{grid-template-columns:1fr}.receipts-grid{grid-template-columns:1fr;gap:26px}.receipt-paper{max-width:440px;margin:0 auto;width:100%}.receipt-summary{align-items:center}}
 @media(max-width:420px){.receipt-paper{padding:23px 17px 26px}.receipt-row{gap:7px;font-size:12px}.receipt-row.total{font-size:15px}.receipt-row.total b{font-size:18px}}
 @media print{.budget-tabs{display:none}.budget-panel[hidden]{display:block!important}.receipts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10mm}.receipt-paper{box-shadow:none;break-inside:avoid}.receipt-summary{break-inside:avoid}}
