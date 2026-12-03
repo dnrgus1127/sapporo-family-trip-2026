@@ -181,11 +181,20 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 <div class="summary"><div><span>출발 전</span><strong id="sum-before">—</strong></div><div><span>원화 지출</span><strong id="sum-domestic">—</strong></div><div><span>엔화 지출</span><strong id="sum-japan">—</strong><small id="sum-japan-krw">—</small></div><div><span>전체 예산</span><strong id="sum-all">—</strong></div></div>
 <section class="funds-grid" aria-label="엔화 보유 잔액">
 <div class="fund-card cash" data-start="100000"><span>가져온 엔화 현금</span><strong id="cash-balance">—</strong><small id="cash-detail">잔액 계산 중</small></div>
-<div class="fund-card wallet" data-start="50000" data-loaded="20000"><span>트래블월렛 환전액</span><strong id="wallet-balance">—</strong><small id="wallet-detail">잔액 계산 중</small></div>
+<div class="fund-card wallet" data-start="50000" data-loaded="20000" data-observed="8327"><span>트래블월렛 환전액</span><strong id="wallet-balance">—</strong><small id="wallet-detail">잔액 계산 중</small></div>
 </section>
 <p class="funds-note" id="funds-note">결제수단별 잔액 계산 중</p>
 <p class="small" style="margin:12px 0 0">예산 원화 환산은 100엔당 840원 · 12/2 트래블월렛 추가 충전 환산은 100엔당 825원 · 충전액은 지출 합계에 더하지 않습니다.</p>
 <section class="daily-rollup"><h2>날짜별 지출</h2><table><thead><tr><th>날짜</th><th>엔화</th><th>원화</th></tr></thead><tbody><tr><td>11/30 월</td><td id="daily-d1">—</td><td id="daily-d1krw">—</td></tr><tr><td>12/1 화</td><td id="daily-d2">—</td><td>—</td></tr><tr><td>12/2 수</td><td id="daily-d3">—</td><td>—</td></tr><tr><td>12/3 목</td><td id="daily-d4">—</td><td>—</td></tr></tbody></table></section>
+<section class="daily-rollup" aria-label="엔화 지출 분류별 합계"><h2>분류별 엔화 지출</h2><table><thead><tr><th>분류</th><th>엔화</th><th>원화 환산</th></tr></thead><tbody>
+<tr><td>숙박</td><td id="category-lodging">—</td><td id="category-lodging-krw">—</td></tr>
+<tr><td>교통</td><td id="category-transport">—</td><td id="category-transport-krw">—</td></tr>
+<tr><td>식비·카페</td><td id="category-food">—</td><td id="category-food-krw">—</td></tr>
+<tr><td>편의점</td><td id="category-convenience">—</td><td id="category-convenience-krw">—</td></tr>
+<tr><td>관광·입장</td><td id="category-admission">—</td><td id="category-admission-krw">—</td></tr>
+<tr><td>쇼핑·기념품</td><td id="category-shopping">—</td><td id="category-shopping-krw">—</td></tr>
+<tr><td><strong>합계</strong></td><td id="category-total">—</td><td id="category-total-krw">—</td></tr>
+</tbody></table><p class="small">엔화 지출만 분류했습니다. 출발 전 원화 결제와 11/30 원화 지출은 위 요약에 별도로 표시되며, 금액이 확인되지 않은 두대불전 입장료와 면세 환급액은 제외했습니다.</p></section>
 <section class="budget-section" id="before" data-section="before" data-currency="KRW"><div class="section-head"><h2>출발 전</h2><span class="subtotal" id="subtotal-before">—</span></div><p>항공·숙소·투어·출국 준비</p><table class="budget-table"><thead><tr><th>항목</th><th>금액</th><th>결제 상태</th><th>기준·출처</th></tr></thead><tbody>
 <tr data-group="before" data-amount="1800000"><td data-cell="항목">진에어 왕복 항공권 4인</td><td data-cell="금액">1,800,000원</td><td data-cell="결제 상태"><strong class="paid-status">결제 완료</strong></td><td data-cell="기준">사용자 제공 · 약 1,800,000원</td></tr>
 <tr data-group="before" data-amount="630000"><td data-cell="항목">라젠트 스테이 삿포로 오도리 2박</td><td data-cell="금액">630,000원</td><td data-cell="결제 상태"><strong class="paid-status">결제 완료</strong></td><td data-cell="기준">사용자 제공 · 약 630,000원</td></tr>
@@ -194,12 +203,12 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 <tr data-group="before" data-amount="80000"><td data-cell="항목">여행자보험</td><td data-cell="금액">80,000원</td><td data-cell="결제 상태">—</td><td data-cell="기준">항공+보험 총 1,880,000원 중 항공 1,800,000원의 차액</td></tr>
 </tbody></table></section>
 <section class="budget-section" id="d1" data-section="d1" data-currency="JPY"><div class="section-head"><h2>11/30 월 · 엔화 지출</h2><span class="subtotal" id="subtotal-d1">—</span></div><p>교통·숙박·식비·편의점</p><table class="budget-table"><thead><tr><th>항목</th><th>금액</th><th>결제 상태</th><th>기준·출처</th></tr></thead><tbody>
-<tr data-group="d1" data-amount="4920" data-payment="cash"><td data-cell="항목">JR 신치토세공항 → 삿포로 · 4인 자유석</td><td data-cell="금액">4,920엔</td><td data-cell="결제 상태"><strong class="paid-status">발권 완료</strong></td><td data-cell="기준">11/30 17:06 출발편 · 자유석 1인 1,230엔 × 4명 · 사용자 제공</td></tr>
-<tr data-group="d1" data-amount="630" data-payment="cash"><td data-cell="항목">지하철 삿포로역 → 오도리역 · 3명</td><td data-cell="금액">630엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">11/30 · 1인 210엔 × 3명 · 사용자 제공</td></tr>
-<tr data-group="d1" data-amount="2400" data-payment="cash"><td data-cell="항목">삿포로 숙박비 · 현장 지출</td><td data-cell="금액">2,400엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">11/30 · 사용자 제공 · 출발 전 숙박 예산 630,000원과 별도 결제인지 확인 필요</td></tr>
-<tr data-group="d1" data-amount="20097" data-payment="cash"><td data-cell="항목">토리톤 기타8조 고세이점 · 4인</td><td data-cell="금액">20,097엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">11/30 20:58 · 영수증 텍스트 제공 · <a href="#receipts">영수증 보기</a></td></tr>
-<tr data-group="d1" data-amount="1243" data-payment="cash"><td data-cell="항목">편의점</td><td data-cell="금액">1,243엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">11/30 21:00경 · 호텔 복귀 뒤 · 사용자 제공</td></tr>
-<tr data-group="d1" data-amount="630" data-payment="cash"><td data-cell="항목">지하철 오도리역 → 삿포로역</td><td data-cell="금액">630엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">11/30 · 총액 630엔 · 사용자 제공</td></tr>
+<tr data-category="transport" data-group="d1" data-amount="4920" data-payment="cash"><td data-cell="항목">JR 신치토세공항 → 삿포로 · 4인 자유석</td><td data-cell="금액">4,920엔</td><td data-cell="결제 상태"><strong class="paid-status">발권 완료</strong></td><td data-cell="기준">11/30 17:06 출발편 · 자유석 1인 1,230엔 × 4명 · 사용자 제공</td></tr>
+<tr data-category="transport" data-group="d1" data-amount="630" data-payment="cash"><td data-cell="항목">지하철 삿포로역 → 오도리역 · 3명</td><td data-cell="금액">630엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">11/30 · 1인 210엔 × 3명 · 사용자 제공</td></tr>
+<tr data-category="lodging" data-group="d1" data-amount="2400" data-payment="cash"><td data-cell="항목">삿포로 숙박비 · 현장 지출</td><td data-cell="금액">2,400엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">11/30 · 사용자 제공 · 출발 전 숙박 예산 630,000원과 별도 결제인지 확인 필요</td></tr>
+<tr data-category="food" data-group="d1" data-amount="20097" data-payment="cash"><td data-cell="항목">토리톤 기타8조 고세이점 · 4인</td><td data-cell="금액">20,097엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">11/30 20:58 · 영수증 텍스트 제공 · <a href="#receipts">영수증 보기</a></td></tr>
+<tr data-category="convenience" data-group="d1" data-amount="1243" data-payment="cash"><td data-cell="항목">편의점</td><td data-cell="금액">1,243엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">11/30 21:00경 · 호텔 복귀 뒤 · 사용자 제공</td></tr>
+<tr data-category="transport" data-group="d1" data-amount="630" data-payment="cash"><td data-cell="항목">지하철 오도리역 → 삿포로역</td><td data-cell="금액">630엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">11/30 · 총액 630엔 · 사용자 제공</td></tr>
 </tbody></table></section>
 <section class="budget-section" id="d1krw" data-section="d1krw" data-currency="KRW"><div class="section-head"><h2>11/30 월 · 원화 지출</h2><span class="subtotal" id="subtotal-d1krw">—</span></div><p>식비·택시</p><table class="budget-table"><thead><tr><th>항목</th><th>금액</th><th>결제 상태</th><th>기준·출처</th></tr></thead><tbody>
 <tr data-group="d1krw" data-amount="49000"><td data-cell="항목">김해공항 국제선 3층 플레이팅 점심 · 4인</td><td data-cell="금액">49,000원</td><td data-cell="결제 상태"><strong class="paid-status">결제 완료</strong></td><td data-cell="기준">11/30 11:30 · 하나 아멕스 카드 · 사용자 제공<br>추억의 왕돈까스 13,500원 · 돌솥비빔밥 12,000원 · 해물순두부반상 16,000원 · 참치마요토핑김밥 7,500원<br>부가세 4,454원 포함 · 1인 평균 12,250원</td></tr>
@@ -207,44 +216,56 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 <tr data-group="d1krw" data-amount="22000"><td data-cell="항목">택시비</td><td data-cell="금액">22,000원</td><td data-cell="결제 상태"><strong class="paid-status">지출 완료</strong></td><td data-cell="기준">11/30 · 사용자 제공</td></tr>
 </tbody></table></section>
 <section class="budget-section" id="d2" data-section="d2" data-currency="JPY"><div class="section-head"><h2>12/1 화 · 엔화 지출</h2><span class="subtotal" id="subtotal-d2">—</span></div><p>식비·편의점·우산·교통·비에이 투어·쇼핑·호텔</p><table class="budget-table"><thead><tr><th>항목</th><th>금액</th><th>결제 상태</th><th>기준·출처</th></tr></thead><tbody>
-<tr data-group="d2" data-amount="5491" data-payment="cash"><td data-cell="항목">이자카야 후지산 · 3인</td><td data-cell="금액">5,491엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 00:22 · 소비세 포함 · 영수증 텍스트 제공 · <a href="#receipts">영수증 보기</a></td></tr>
-<tr data-group="d2" data-amount="691" data-payment="cash"><td data-cell="항목">편의점 · 이자카야 뒤 추가 구매</td><td data-cell="금액">691엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 새벽 · 기존 1,243엔 구매와 별도 · 사용자 제공</td></tr>
-<tr data-group="d2" data-amount="896" data-payment="ic"><td data-cell="항목">패밀리마트 · 음료·담배</td><td data-cell="금액">896엔</td><td data-cell="결제 상태"><strong class="paid-status">교통 IC 결제</strong></td><td data-cell="기준">12/1 00:57 · 카드 끝자리 0471 · 결제 후 잔액 6,550엔 · <a href="#receipts">영수증 보기</a></td></tr>
-<tr data-group="d2" data-amount="2290" data-payment="card"><td data-cell="항목">패밀리마트 · 방풍 접이식 우산</td><td data-cell="금액">2,290엔</td><td data-cell="결제 상태"><strong class="paid-status">카드 결제</strong></td><td data-cell="기준">12/1 07:08 · Mastercard 끝자리 9948 · 영수증 제공 · <a href="#receipts">영수증 보기</a></td></tr>
-<tr data-group="d2" data-amount="630" data-payment="cash"><td data-cell="항목">지하철 · 비에이 투어 집합 이동 · 3명</td><td data-cell="금액">630엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 · 1인 210엔 × 3명 · 누나는 기존 교통카드 사용(사용액 미상, 합계 제외) · 사용자 제공</td></tr>
-<tr data-group="d2" data-amount="990" data-payment="cash"><td data-cell="항목">돈키호테 마스크팩</td><td data-cell="금액">990엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 · 사용자 제공</td></tr>
-<tr data-group="d2" data-amount="777" data-payment="cash"><td data-cell="항목">비에이 투어 휴게소 · 오아시스 플라자 1차</td><td data-cell="금액">777엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 추정</strong></td><td data-cell="기준">12/1 09:05 · 감자칩·요구르트·옥수수차·봉투 · 영수증 제공 · <a href="#receipts">영수증 보기</a></td></tr>
-<tr data-group="d2" data-amount="324" data-payment="cash"><td data-cell="항목">비에이 투어 휴게소 · 오아시스 플라자 2차</td><td data-cell="금액">324엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 09:08 · 요구르트 1개 · 영수증 제공 · <a href="#receipts">영수증 보기</a></td></tr>
-<tr data-group="d2" data-amount="1150" data-payment="cash"><td data-cell="항목">비에이 투어 휴게소 · 키타카로 바움쿠헨</td><td data-cell="금액">1,150엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 09:10 · 5개입 1세트 · 영수증 제공 · <a href="#receipts">영수증 보기</a></td></tr>
-<tr data-group="d2" data-amount="700" data-payment="cash"><td data-cell="항목">비에이 투어 가는 길 휴게소 · 아이스크림 1개</td><td data-cell="금액">700엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 · 사용자 제공 · 금액 확인</td></tr>
-<tr data-group="d2" data-amount="9460" data-payment="cash" data-estimated="true"><td data-cell="항목">비에이 투어 · 준페이 점심</td><td data-cell="금액">약 9,460엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 추정</strong></td><td data-cell="기준">12/1 · 대자 3·소자 1·카레·생맥주 2잔 · 메뉴 합계 8,600엔에 세금 10% 별도 부과로 계산 · 영수증 미수령 · <a href="#receipts">식사 기록 보기</a></td></tr>
-<tr data-group="d2" data-amount="2040" data-payment="cash"><td data-cell="항목">비에이역 관광 안내소 · 기념품 마그넷</td><td data-cell="금액">2,040엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 · 비에이 투어 중 구매 · 사용자 제공</td></tr>
-<tr data-group="d2" data-amount="972" data-payment="cash"><td data-cell="항목">비에이 준독 · 자가버터·푸딩</td><td data-cell="금액">972엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 · 비에이 투어 중 구매 · 사용자 제공</td></tr>
-<tr data-group="d2" data-amount="1450" data-payment="cash"><td data-cell="항목">비에이 탁진관 · 커피·핫초코</td><td data-cell="금액">1,450엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 · 각 1잔 · 사용자 입력 ‘벽진관’을 일정표의 ‘탁진관’으로 기록</td></tr>
-<tr data-group="d2" data-amount="560" data-payment="cash"><td data-cell="항목">다이마루 삿포로 · 사자에 초밥·밥류 2개</td><td data-cell="금액">560엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 18:33 · 30% 할인 2건 · <a href="#receipts">영수증 보기</a></td></tr>
-<tr data-group="d2" data-amount="2385" data-payment="cash"><td data-cell="항목">다이마루 삿포로 · 니기리 초밥 14개입·봉투</td><td data-cell="금액">2,385엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 18:36 · 초밥 200엔 할인 · <a href="#receipts">영수증 보기</a></td></tr>
-<tr data-group="d2" data-amount="16740" data-payment="cash"><td data-cell="항목">호르몬 사카바 후도 · 4인 저녁</td><td data-cell="금액">16,740엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 20:15 · 영수증 번호 35100 · <a href="#receipts">영수증 보기</a></td></tr>
-<tr data-group="d2" data-amount="294" data-payment="cash"><td data-cell="항목">패밀리마트 · 오제키 원컵 점보 사케</td><td data-cell="금액">294엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 21:17 · <a href="#receipts">영수증 보기</a></td></tr>
-<tr data-group="d2" data-amount="12000" data-payment="wallet"><td data-cell="항목">라젠트 스테이 삿포로 오도리 · 현장 결제</td><td data-cell="금액">12,000엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/1 22:09 · Visa 끝자리 1250 · 세부 항목 미확인 · 출발 전 숙박비·11/30 현장 지출 2,400엔과 별도 거래 · <a href="#receipts">영수증 보기</a></td></tr>
-<tr data-group="d2" data-amount="9000" data-payment="cash" data-estimated="true"><td data-cell="항목">어젯밤 이자카야 · 영수증 미확인</td><td data-cell="금액">약 9,000엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 추정</strong></td><td data-cell="기준">12/1 밤으로 잠정 기록 · 사용자 기억에 따른 대략 지출 · 영수증 없음 · 기존 후지산 5,491엔과 별도</td></tr>
+<tr data-category="food" data-group="d2" data-amount="5491" data-payment="cash"><td data-cell="항목">이자카야 후지산 · 3인</td><td data-cell="금액">5,491엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 00:22 · 소비세 포함 · 영수증 텍스트 제공 · <a href="#receipts">영수증 보기</a></td></tr>
+<tr data-category="convenience" data-group="d2" data-amount="691" data-payment="cash"><td data-cell="항목">편의점 · 이자카야 뒤 추가 구매</td><td data-cell="금액">691엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 새벽 · 기존 1,243엔 구매와 별도 · 사용자 제공</td></tr>
+<tr data-category="convenience" data-group="d2" data-amount="896" data-payment="ic"><td data-cell="항목">패밀리마트 · 음료·담배</td><td data-cell="금액">896엔</td><td data-cell="결제 상태"><strong class="paid-status">교통 IC 결제</strong></td><td data-cell="기준">12/1 00:57 · 카드 끝자리 0471 · 결제 후 잔액 6,550엔 · <a href="#receipts">영수증 보기</a></td></tr>
+<tr data-category="shopping" data-group="d2" data-amount="2290" data-payment="card"><td data-cell="항목">패밀리마트 · 방풍 접이식 우산</td><td data-cell="금액">2,290엔</td><td data-cell="결제 상태"><strong class="paid-status">카드 결제</strong></td><td data-cell="기준">12/1 07:08 · Mastercard 끝자리 9948 · 영수증 제공 · <a href="#receipts">영수증 보기</a></td></tr>
+<tr data-category="transport" data-group="d2" data-amount="630" data-payment="cash"><td data-cell="항목">지하철 · 비에이 투어 집합 이동 · 3명</td><td data-cell="금액">630엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 · 1인 210엔 × 3명 · 누나는 기존 교통카드 사용(사용액 미상, 합계 제외) · 사용자 제공</td></tr>
+<tr data-category="shopping" data-group="d2" data-amount="990" data-payment="cash"><td data-cell="항목">돈키호테 마스크팩</td><td data-cell="금액">990엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 · 사용자 제공</td></tr>
+<tr data-category="food" data-group="d2" data-amount="777" data-payment="cash"><td data-cell="항목">비에이 투어 휴게소 · 오아시스 플라자 1차</td><td data-cell="금액">777엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 추정</strong></td><td data-cell="기준">12/1 09:05 · 감자칩·요구르트·옥수수차·봉투 · 영수증 제공 · <a href="#receipts">영수증 보기</a></td></tr>
+<tr data-category="food" data-group="d2" data-amount="324" data-payment="cash"><td data-cell="항목">비에이 투어 휴게소 · 오아시스 플라자 2차</td><td data-cell="금액">324엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 09:08 · 요구르트 1개 · 영수증 제공 · <a href="#receipts">영수증 보기</a></td></tr>
+<tr data-category="food" data-group="d2" data-amount="1150" data-payment="cash"><td data-cell="항목">비에이 투어 휴게소 · 키타카로 바움쿠헨</td><td data-cell="금액">1,150엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 09:10 · 5개입 1세트 · 영수증 제공 · <a href="#receipts">영수증 보기</a></td></tr>
+<tr data-category="food" data-group="d2" data-amount="700" data-payment="cash"><td data-cell="항목">비에이 투어 가는 길 휴게소 · 아이스크림 1개</td><td data-cell="금액">700엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 · 사용자 제공 · 금액 확인</td></tr>
+<tr data-category="food" data-group="d2" data-amount="9460" data-payment="cash" data-estimated="true"><td data-cell="항목">비에이 투어 · 준페이 점심</td><td data-cell="금액">약 9,460엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 추정</strong></td><td data-cell="기준">12/1 · 대자 3·소자 1·카레·생맥주 2잔 · 메뉴 합계 8,600엔에 세금 10% 별도 부과로 계산 · 영수증 미수령 · <a href="#receipts">식사 기록 보기</a></td></tr>
+<tr data-category="shopping" data-group="d2" data-amount="2040" data-payment="cash"><td data-cell="항목">비에이역 관광 안내소 · 기념품 마그넷</td><td data-cell="금액">2,040엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 · 비에이 투어 중 구매 · 사용자 제공</td></tr>
+<tr data-category="food" data-group="d2" data-amount="972" data-payment="cash"><td data-cell="항목">비에이 준독 · 자가버터·푸딩</td><td data-cell="금액">972엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 · 비에이 투어 중 구매 · 사용자 제공</td></tr>
+<tr data-category="food" data-group="d2" data-amount="1450" data-payment="cash"><td data-cell="항목">비에이 탁진관 · 커피·핫초코</td><td data-cell="금액">1,450엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 · 각 1잔 · 사용자 입력 ‘벽진관’을 일정표의 ‘탁진관’으로 기록</td></tr>
+<tr data-category="food" data-group="d2" data-amount="560" data-payment="cash"><td data-cell="항목">다이마루 삿포로 · 사자에 초밥·밥류 2개</td><td data-cell="금액">560엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 18:33 · 30% 할인 2건 · <a href="#receipts">영수증 보기</a></td></tr>
+<tr data-category="food" data-group="d2" data-amount="2385" data-payment="cash"><td data-cell="항목">다이마루 삿포로 · 니기리 초밥 14개입·봉투</td><td data-cell="금액">2,385엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 18:36 · 초밥 200엔 할인 · <a href="#receipts">영수증 보기</a></td></tr>
+<tr data-category="food" data-group="d2" data-amount="16740" data-payment="cash"><td data-cell="항목">호르몬 사카바 후도 · 4인 저녁</td><td data-cell="금액">16,740엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 20:15 · 영수증 번호 35100 · <a href="#receipts">영수증 보기</a></td></tr>
+<tr data-category="convenience" data-group="d2" data-amount="294" data-payment="cash"><td data-cell="항목">패밀리마트 · 오제키 원컵 점보 사케</td><td data-cell="금액">294엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 21:17 · <a href="#receipts">영수증 보기</a></td></tr>
+<tr data-category="lodging" data-group="d2" data-amount="12000" data-payment="wallet"><td data-cell="항목">라젠트 스테이 삿포로 오도리 · 현장 결제</td><td data-cell="금액">12,000엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/1 22:09 · Visa 끝자리 1250 · 세부 항목 미확인 · 출발 전 숙박비·11/30 현장 지출 2,400엔과 별도 거래 · <a href="#receipts">영수증 보기</a></td></tr>
+<tr data-category="food" data-group="d2" data-amount="9000" data-payment="cash" data-estimated="true"><td data-cell="항목">어젯밤 이자카야 · 영수증 미확인</td><td data-cell="금액">약 9,000엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 추정</strong></td><td data-cell="기준">12/1 밤으로 잠정 기록 · 사용자 기억에 따른 대략 지출 · 영수증 없음 · 기존 후지산 5,491엔과 별도</td></tr>
 </tbody></table></section>
 <section class="budget-section" id="d3" data-section="d3" data-currency="JPY"><div class="section-head"><h2>12/2 수 · 엔화 지출</h2><span class="subtotal" id="subtotal-d3">—</span></div><p>교통·관광·식사·카페·쇼핑</p><table class="budget-table"><thead><tr><th>항목</th><th>금액</th><th>결제 상태</th><th>기준·출처</th></tr></thead><tbody>
-<tr data-group="d3" data-amount="8804" data-payment="wallet"><td data-cell="항목">메가 돈키호테 삿포로 다누키코지 본점</td><td data-cell="금액">8,804엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/2 00:47 · Visa 끝자리 1250 · 세부 품목 미확인 · 기존 마스크팩 990엔과 별도 결제 · <a href="#receipts">영수증 보기</a></td></tr>
-<tr data-group="d3" data-amount="1160" data-payment="cash"><td data-cell="항목">난보쿠선 · 마코마나이 → 오도리 · 4명</td><td data-cell="금액">1,160엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/2 정오 무렵 · 1인 290엔 × 4명 · 3명분 기존 기록을 실제 인원 기준으로 수정 · 사용자 제공</td></tr>
-<tr data-group="d3" data-amount="2000" data-payment="cash"><td data-cell="항목">真106 버스 · 마코마나이역 → 두대불전 · 4명</td><td data-cell="금액">2,000엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/2 · 1인 500엔 × 4명 · 기존 가는 편 기록은 이 영수증으로 교체 · 사용자 제공</td></tr>
-<tr data-group="d3" data-amount="2000" data-payment="cash"><td data-cell="항목">真108 버스 · 두대불전 → 마코마나이역 · 4명</td><td data-cell="금액">2,000엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/2 11:55 · 1인 500엔 × 4명 · 사용자 제공</td></tr>
-<tr data-group="d3" data-amount="2600" data-payment="wallet"><td data-cell="항목">삿포로 TV타워 · 입장료</td><td data-cell="금액">2,600엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/2 12:00–15:00 · 사용자 제공</td></tr>
-<tr data-group="d3" data-amount="1540" data-payment="wallet"><td data-cell="항목">포켓몬센터 삿포로 · 기념품</td><td data-cell="금액">1,540엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/2 12:00–15:00 · 상세 품목 미확인 · 사용자 제공</td></tr>
-<tr data-group="d3" data-amount="972" data-payment="wallet"><td data-cell="항목">스타벅스 · 아이스 아메리카노 Tall 2잔</td><td data-cell="금액">972엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/2 · 1잔 486엔 · 사용자 제공</td></tr>
-<tr data-group="d3" data-amount="7050" data-payment="wallet"><td data-cell="항목">우동노 소마야 · 식사</td><td data-cell="금액">7,050엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/2 15:28 · Visa 끝자리 1250 · 승인 568350 · 전표 12037 · 세부 메뉴 미확인 · <a href="#receipts">영수증 보기</a></td></tr>
-<tr data-group="d3" data-amount="7200" data-payment="wallet"><td data-cell="항목">JR 삿포로 → 오타루 · 승차권 4장</td><td data-cell="금액">7,200엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/2 16:30 열차 · 1인 평균 1,800엔 · 삿포로역 서쪽 MV14 · 트래블월렛 결제 · 사용자 제공</td></tr>
-<tr data-group="d3" data-amount="1000" data-payment="cash"><td data-cell="항목">삿포로 TV타워 · 기념품</td><td data-cell="금액">1,000엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/2 12:00–15:00 · 상세 품목 미확인 · 사용자 제공</td></tr>
-<tr data-group="d3" data-amount="15724" data-payment="wallet"><td data-cell="항목">그리즈 프리미엄 호텔 오타루 · 숙박세 포함</td><td data-cell="금액">15,724엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/2 체크인 · 숙박세 포함 · 100엔당 825원 환율 기준 약 129,723원</td></tr>
+<tr data-category="shopping" data-group="d3" data-amount="8804" data-payment="wallet"><td data-cell="항목">메가 돈키호테 삿포로 다누키코지 본점</td><td data-cell="금액">8,804엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/2 00:47 · Visa 끝자리 1250 · 세부 품목 미확인 · 기존 마스크팩 990엔과 별도 결제 · <a href="#receipts">영수증 보기</a></td></tr>
+<tr data-category="transport" data-group="d3" data-amount="870" data-payment="cash"><td data-cell="항목">난보쿠선 · 오도리 → 마코마나이 · 3명</td><td data-cell="금액">870엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/2 아침 · 1인 290엔 × 3명 · 사용자 제공</td></tr>
+<tr data-category="transport" data-group="d3" data-amount="1160" data-payment="cash"><td data-cell="항목">난보쿠선 · 마코마나이 → 오도리 · 4명</td><td data-cell="금액">1,160엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/2 정오 무렵 · 1인 290엔 × 4명 · 가는 편 3명분과 별도 · 사용자 제공</td></tr>
+<tr data-category="transport" data-group="d3" data-amount="2000" data-payment="cash"><td data-cell="항목">真106 버스 · 마코마나이역 → 두대불전 · 4명</td><td data-cell="금액">2,000엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/2 · 1인 500엔 × 4명 · 기존 가는 편 기록은 이 영수증으로 교체 · 사용자 제공</td></tr>
+<tr data-category="transport" data-group="d3" data-amount="2000" data-payment="cash"><td data-cell="항목">真108 버스 · 두대불전 → 마코마나이역 · 4명</td><td data-cell="금액">2,000엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/2 11:55 · 1인 500엔 × 4명 · 사용자 제공</td></tr>
+<tr data-category="admission" data-group="d3" data-unpriced="true" data-payment="wallet"><td data-cell="항목">두대불전 입장료</td><td data-cell="금액">금액 미확인</td><td data-cell="결제 상태">트래블월렛 결제</td><td data-cell="기준">12/2 10:43 · 금액 확인 전까지 지출 합계·계산상 잔액에서 제외 · <a href="#receipts">결제 기록 보기</a></td></tr>
+<tr data-category="admission" data-group="d3" data-amount="2600" data-payment="wallet"><td data-cell="항목">삿포로 TV타워 · 입장료</td><td data-cell="금액">2,600엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/2 12:00–15:00 · 사용자 제공</td></tr>
+<tr data-category="shopping" data-group="d3" data-amount="1540" data-payment="wallet"><td data-cell="항목">포켓몬센터 삿포로 · 기념품</td><td data-cell="금액">1,540엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/2 12:00–15:00 · 상세 품목 미확인 · 사용자 제공</td></tr>
+<tr data-category="food" data-group="d3" data-amount="972" data-payment="wallet"><td data-cell="항목">스타벅스 · 아이스 아메리카노 Tall 2잔</td><td data-cell="금액">972엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/2 · 1잔 486엔 · 사용자 제공</td></tr>
+<tr data-category="food" data-group="d3" data-amount="7050" data-payment="wallet"><td data-cell="항목">우동노 소마야 · 식사</td><td data-cell="금액">7,050엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/2 15:28 · Visa 끝자리 1250 · 승인 568350 · 전표 12037 · 세부 메뉴 미확인 · <a href="#receipts">영수증 보기</a></td></tr>
+<tr data-category="transport" data-group="d3" data-amount="7200" data-payment="wallet"><td data-cell="항목">JR 삿포로 → 오타루 · 승차권 4장</td><td data-cell="금액">7,200엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/2 16:30 열차 · 1인 평균 1,800엔 · 삿포로역 서쪽 MV14 · 트래블월렛 결제 · 사용자 제공</td></tr>
+<tr data-category="shopping" data-group="d3" data-amount="1000" data-payment="cash"><td data-cell="항목">삿포로 TV타워 · 기념품</td><td data-cell="금액">1,000엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/2 12:00–15:00 · 상세 품목 미확인 · 사용자 제공</td></tr>
+<tr data-category="lodging" data-group="d3" data-amount="15724" data-payment="wallet"><td data-cell="항목">그리즈 프리미엄 호텔 오타루 · 숙박세 포함</td><td data-cell="금액">15,724엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/2 체크인 · 숙박세 포함 · 100엔당 825원 환율 기준 약 129,723원</td></tr>
+<tr data-category="convenience" data-group="d3" data-amount="883" data-payment="cash"><td data-cell="항목">로손 오타루 이나호점 · 생수·모치뿌요·녹차</td><td data-cell="금액">883엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/2 18:06 · 7개 · 소비세 65엔 포함 · <a href="#receipts">영수증 보기</a></td></tr>
+<tr data-category="convenience" data-group="d3" data-amount="1450" data-payment="cash"><td data-cell="항목">로손 오타루 이나호점 · 야식·사케·신라면</td><td data-cell="금액">1,450엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/2 21:44 · 5개 · 소비세 115엔 포함 · <a href="#receipts">영수증 보기</a></td></tr>
 </tbody></table></section>
-<section class="budget-notes"><h2>계산 기준</h2><p>출발 전 숙소·보험 금액은 제공받은 대략 금액입니다. 원화 지출은 그대로 합산하고, 엔화 지출은 100엔당 840원으로 환산합니다. 준페이 점심은 8,600엔에 세금 10%가 별도로 붙은 것으로 보아 9,460엔으로 잠정 계산했습니다. 이자카야 9,000엔도 영수증 없이 기억에 따른 추정액입니다. 두 건은 현금으로 잠정 분류했습니다. 제공한 10건 합계 45,896엔 중 우산 2,290엔·오아시스 777엔·키타카로 1,150엔은 기존 지출과 같은 거래라 다시 더하지 않았습니다. 기존 편의점 691엔과 새 교통 IC 결제 896엔은 별도 거래로 기록했습니다. 기존 돈키호테 마스크팩 990엔은 12/2의 8,804엔과 별도 결제임을 확인했습니다. 호텔 12,000엔은 이전 숙박 결제와 별도 거래로 기록했으며 세부 항목은 미확인입니다. 오아시스 플라자 777엔은 현금 추정입니다. 누나의 기존 교통카드 사용액은 확인 전까지 합계에 포함하지 않습니다.</p></section>
+<section class="budget-section" id="d4" data-section="d4" data-currency="JPY"><div class="section-head"><h2>12/3 목 · 엔화 지출</h2><span class="subtotal" id="subtotal-d4">—</span></div><p>기념품·식품·공항 교통</p><table class="budget-table"><thead><tr><th>항목</th><th>금액</th><th>결제 상태</th><th>기준·출처</th></tr></thead><tbody>
+<tr data-category="shopping" data-group="d4" data-amount="1100" data-payment="cash"><td data-cell="항목">오뎅점 · 엄마 마그넷 기념품</td><td data-cell="금액">1,100엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/3로 잠정 기록 · 정확한 결제일 미확인 · 영수증 미제공 · 사용자 제공</td></tr>
+<tr data-category="shopping" data-group="d4" data-amount="8340" data-payment="othercard"><td data-cell="항목">오타루 오르골당 본관 · 기념품</td><td data-cell="금액">8,340엔</td><td data-cell="결제 상태"><strong class="paid-status">카드 종류 미확인</strong></td><td data-cell="기준">12/3 11:02 · Visa 또는 Mastercard · 면세 환급액 미확인으로 차감 전 · <a href="#receipts">결제 기록 보기</a></td></tr>
+<tr data-category="food" data-group="d4" data-amount="1040" data-payment="wallet"><td data-cell="항목">카마에이 공장 직매점 · 식품 1차</td><td data-cell="금액">1,040엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 추정</strong></td><td data-cell="기준">12/3 · 결제 후 표시 잔액 11,273엔 · <a href="#receipts">결제 기록 보기</a></td></tr>
+<tr data-category="food" data-group="d4" data-amount="1296" data-payment="wallet"><td data-cell="항목">카마에이 공장 직매점 · 식품 2차</td><td data-cell="금액">1,296엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 추정</strong></td><td data-cell="기준">12/3 · 결제 후 표시 잔액 9,977엔 · <a href="#receipts">결제 기록 보기</a></td></tr>
+<tr data-category="food" data-group="d4" data-amount="1650" data-payment="wallet"><td data-cell="항목">카마에이 공장 직매점 · 식품 3차</td><td data-cell="금액">1,650엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 추정</strong></td><td data-cell="기준">12/3 · 결제 후 표시 잔액 8,327엔 · <a href="#receipts">결제 기록 보기</a></td></tr>
+<tr data-category="transport" data-group="d4" data-amount="8160" data-payment="othercard"><td data-cell="항목">JR 오타루 → 신치토세공항 · 승차권 4장</td><td data-cell="금액">8,160엔</td><td data-cell="결제 상태"><strong class="paid-status">카드 종류 미확인</strong></td><td data-cell="기준">12/3 · 1인 평균 2,040엔 · 오타루역 AMV1 · <a href="#receipts">발권 기록 보기</a></td></tr>
+</tbody></table></section>
+<section class="budget-notes"><h2>계산 기준</h2><p>분류별 지출은 엔화 결제만 집계하며, 출발 전 원화 예산과 11/30 원화 지출은 별도입니다. 엔화 환산 기준은 100엔당 840원이며, 12/2 트래블월렛 추가 충전 20,000엔에는 사용자가 알려준 100엔당 825원을 적용했습니다. 준페이 점심 약 9,460엔과 이자카야 약 9,000엔은 추정 지출입니다. 그리즈 호텔 15,724엔은 기존 결제에 영수증 세부 정보를 보강했으며 중복 합산하지 않았습니다. 오타루 오르골당 8,340엔과 공항행 JR 8,160엔은 카드 종류가 미확인입니다. 카마에이 3건은 트래블월렛 결제로 추정됩니다. 두대불전 입장료와 오르골당 면세 환급액은 금액 미확인으로 합계에서 제외했습니다. 현금 10만 엔과 트래블월렛 충전 7만 엔은 지출 합계에 더하지 않습니다.</p></section>
 </div>
 <section id="budget-receipts" class="budget-panel" aria-labelledby="tab-receipts" hidden>
-<p class="receipts-intro">실물 영수증 내용 11건, 결제 전표 2건, 미수령 식사 기록 1건입니다. 예산에 반영된 거래이며, 금액 미확인인 두대불전 입장료는 합계에서 제외했습니다.</p>
+<p class="receipts-intro">제공받은 영수증·결제 내역을 실제 결제 정보대로 정리했습니다. 준페이 식사 기록은 추정이며, 두대불전 입장료와 면세 환급액은 금액 미확인으로 합계에서 제외했습니다. 그리즈 호텔 15,724엔은 기존 기록에 영수증 정보를 보강한 것으로 다시 더하지 않았습니다.</p>
 <div class="receipts-grid">
 <article class="receipt-paper" aria-label="토리톤 스시 영수증">
 <div class="receipt-kicker">SAPPORO · RECEIPT 01</div>
@@ -470,14 +491,64 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 <p class="receipt-foot">현금 결제</p>
 </article>
 <article class="receipt-paper" aria-label="그리즈 프리미엄 호텔 숙박 결제 기록">
-<div class="receipt-kicker">OTARU · PAYMENT RECORD 22</div>
+<div class="receipt-kicker">OTARU · HOTEL PAYMENT</div>
 <h2>그리즈 프리미엄 호텔 오타루</h2>
-<p class="receipt-meta">2026.12.02 체크인</p>
+<p class="receipt-meta">GRIDS HOTEL OTARU · 2026.12.02 17:36<br>승인 0439531 · 거래 0643549 · 전표 23335</p>
 <hr class="receipt-rule">
-<div class="receipt-row"><span>숙박비 및 숙박세</span><b>¥15,724</b></div>
+<div class="receipt-row"><span>호텔 결제 · 세부 항목 미확인 · 숙박세 포함</span><b>¥15,724</b></div>
 <div class="receipt-row total"><span>합계</span><b>¥15,724</b></div>
-<p class="receipt-foot">트래블월렛 결제 · 환율 ¥100=₩825 · 약 ₩129,723</p>
+<p class="receipt-foot">트래블월렛 Visa ···· 1250 · 일시불 · 환산 약 ₩129,723</p>
 </article>
+<article class="receipt-paper" aria-label="로손 오타루 간식 영수증">
+<div class="receipt-kicker">OTARU · RECEIPT</div><h2>로손 오타루 이나호점</h2>
+<p class="receipt-meta">LAWSON 小樽稲穂店 · 2026.12.02 18:06</p><hr class="receipt-rule">
+<div class="receipt-row"><span>천연수 600ml × 4</span><b>¥464</b></div>
+<div class="receipt-row"><span>모치뿌요 홋카이도산 생크림 × 2</span><b>¥254</b></div>
+<div class="receipt-row"><span>이토엔 오이오차 녹차 600ml</span><b>¥165</b></div>
+<hr class="receipt-rule"><div class="receipt-row tax"><span>포함 소비세</span><b>¥65</b></div>
+<div class="receipt-row total"><span>합계</span><b>¥883</b></div>
+<p class="receipt-foot">현금 · 지불 ¥1,003 · 거스름 ¥120</p></article>
+<article class="receipt-paper" aria-label="로손 오타루 야식 영수증">
+<div class="receipt-kicker">OTARU · RECEIPT</div><h2>로손 오타루 이나호점</h2>
+<p class="receipt-meta">LAWSON 小樽稲穂店 · 2026.12.02 21:44</p><hr class="receipt-rule">
+<div class="receipt-row"><span>포카 키레토 레몬 무쿠미</span><b>¥189</b></div>
+<div class="receipt-row"><span>참치마요 손말이 김밥</span><b>¥171</b></div>
+<div class="receipt-row"><span>월계관 야마다니시키 사케</span><b>¥490</b></div>
+<div class="receipt-row"><span>신라면 큰사발 × 2</span><b>¥600</b></div>
+<hr class="receipt-rule"><div class="receipt-row tax"><span>포함 소비세</span><b>¥115</b></div>
+<div class="receipt-row total"><span>합계</span><b>¥1,450</b></div>
+<p class="receipt-foot">현금 · 지불 ¥2,000 · 거스름 ¥550</p></article>
+<article class="receipt-paper" aria-label="오타루 오르골당 결제 기록">
+<div class="receipt-kicker">OTARU · PAYMENT RECORD</div><h2>오타루 오르골당 본관</h2>
+<p class="receipt-meta">小樽オルゴール堂 本館 · 2026.12.03 11:02<br>영수증 0476399463595</p><hr class="receipt-rule">
+<div class="receipt-row"><span>기념품 · 세부 품목 미확인</span><b>¥8,340</b></div>
+<div class="receipt-row total"><span>합계</span><b>¥8,340</b></div>
+<p class="receipt-foot">Visa 또는 Mastercard · 종류 미확인 · 면세 환급액 미확인</p></article>
+<article class="receipt-paper" aria-label="카마에이 첫 번째 결제 기록">
+<div class="receipt-kicker">OTARU · PAYMENT RECORD</div><h2>카마에이 공장 직매점</h2>
+<p class="receipt-meta">かま栄 工場直売店 · 2026.12.03 시간 미확인</p><hr class="receipt-rule">
+<div class="receipt-row"><span>어묵·식품 · 세부 품목 미확인</span><b>¥1,040</b></div>
+<div class="receipt-row total"><span>합계</span><b>¥1,040</b></div>
+<p class="receipt-foot">트래블월렛 추정 · 결제 후 잔액 ¥11,273</p></article>
+<article class="receipt-paper" aria-label="카마에이 두 번째 결제 기록">
+<div class="receipt-kicker">OTARU · PAYMENT RECORD</div><h2>카마에이 공장 직매점</h2>
+<p class="receipt-meta">かま栄 工場直売店 · 2026.12.03 시간 미확인</p><hr class="receipt-rule">
+<div class="receipt-row"><span>어묵·식품 · 세부 품목 미확인</span><b>¥1,296</b></div>
+<div class="receipt-row total"><span>합계</span><b>¥1,296</b></div>
+<p class="receipt-foot">트래블월렛 추정 · 결제 후 잔액 ¥9,977</p></article>
+<article class="receipt-paper" aria-label="카마에이 세 번째 결제 기록">
+<div class="receipt-kicker">OTARU · PAYMENT RECORD</div><h2>카마에이 공장 직매점</h2>
+<p class="receipt-meta">かま栄 工場直売店 · 2026.12.03 시간 미확인</p><hr class="receipt-rule">
+<div class="receipt-row"><span>어묵·식품 · 세부 품목 미확인</span><b>¥1,650</b></div>
+<div class="receipt-row total"><span>합계</span><b>¥1,650</b></div>
+<p class="receipt-foot">트래블월렛 추정 · 결제 후 잔액 ¥8,327</p></article>
+<article class="receipt-paper" aria-label="JR 오타루 공항행 승차권 기록">
+<div class="receipt-kicker">OTARU · TICKET RECORD</div><h2>JR 홋카이도</h2>
+<p class="receipt-meta">오타루역 · 2026.12.03 시간 미확인<br>발권 小樽駅AMV1 · 00119-02</p><hr class="receipt-rule">
+<div class="receipt-row"><span>신치토세공항행 승차권 × 4 · 평균 ¥2,040</span><b>¥8,160</b></div>
+<div class="receipt-row tax"><span>소비세 10%</span><b>포함</b></div>
+<div class="receipt-row total"><span>합계</span><b>¥8,160</b></div>
+<p class="receipt-foot">카드 결제 · 종류 미확인</p></article>
 <article class="receipt-paper" aria-label="트래블월렛 추가 충전 기록">
 <div class="receipt-kicker">TRAVEL WALLET · TOP UP RECORD</div>
 <h2>트래블월렛 엔화 추가 충전</h2>
@@ -524,7 +595,7 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 <p class="receipt-foot">현금 결제 추정 · 세금 별도 부과로 계산</p>
 </article>
 </div>
-<div class="receipt-summary"><span>영수증·결제·발권 기록 21건 + 식사 기록 1건<br><small>12/2 추가분 현금 ¥4,160 · 트래블월렛 ¥12,162 + 두대불전 입장료 미확인 · 기타 카드 ¥7,200</small></span><strong>기존 영수증 합계 참고</strong></div>
+<div class="receipt-summary"><span>영수증·결제 내역은 위 예산표에 이미 반영<br><small>면세 환급액·두대불전 입장료 미확인 · 트래블월렛 충전은 지출 합계 제외</small></span><strong>분류별 집계는 예산 현황</strong></div>
 </section>
 </main>
 <script>(function(){
@@ -548,6 +619,16 @@ document.getElementById('sum-japan').textContent=(allEstimate?'약 ':'')+fmt(jap
 document.getElementById('sum-japan-krw').textContent='환산 '+(allEstimate?'약 ':'')+fmt(japan*840/100,'KRW');
 document.getElementById('sum-all').textContent=(allEstimate?'약 ':'')+fmt(before+domestic+after+japan*840/100,'KRW');
 const yenRows=[...document.querySelectorAll('[data-currency="JPY"] tr[data-amount]')];
+const categoryNames=['lodging','transport','food','convenience','admission','shopping'];
+for(const category of categoryNames){
+ const rows=yenRows.filter(row=>row.dataset.category===category);
+ const amount=rows.reduce((sum,row)=>sum+Number(row.dataset.amount),0);
+ const prefix=rows.some(row=>row.dataset.estimated==='true')?'약 ':'';
+ document.getElementById('category-'+category).textContent=prefix+fmt(amount,'JPY');
+ document.getElementById('category-'+category+'-krw').textContent=prefix+fmt(amount*840/100,'KRW');
+}
+document.getElementById('category-total').textContent=(allEstimate?'약 ':'')+fmt(japan,'JPY');
+document.getElementById('category-total-krw').textContent=(allEstimate?'약 ':'')+fmt(japan*840/100,'KRW');
 const paidBy=method=>yenRows.filter(row=>row.dataset.payment===method).reduce((sum,row)=>sum+Number(row.dataset.amount),0);
 const cashStart=Number(document.querySelector('.fund-card.cash').dataset.start);
 const walletCard=document.querySelector('.fund-card.wallet');
@@ -562,8 +643,10 @@ const unpricedCount=document.querySelectorAll('[data-currency="JPY"] tr[data-unp
 document.getElementById('cash-balance').textContent=(cashEstimated?'약 ':'')+fmt(cashStart-cashSpent,'JPY');
 document.getElementById('cash-detail').textContent='초기 '+fmt(cashStart,'JPY')+' − 현금 지출 '+(cashEstimated?'약 ':'')+fmt(cashSpent,'JPY');
 document.getElementById('wallet-balance').textContent=fmt(walletStart-walletSpent,'JPY');
-document.getElementById('wallet-detail').textContent='충전 '+fmt(walletStart,'JPY')+' − 사용 '+fmt(walletSpent,'JPY')+' · 12/2에 20,000엔 추가 충전';
-document.getElementById('funds-note').textContent=(cardSpent?'Mastercard 결제 '+fmt(cardSpent,'JPY')+'과 ':'')+(icSpent?'교통 IC 결제 '+fmt(icSpent,'JPY')+'은 ':'')+(otherCardSpent?'카드 종류 미확인 결제 '+fmt(otherCardSpent,'JPY')+'은 ':'')+(cardSpent||icSpent?'현금·트래블월렛 잔액에서 제외했습니다. ':'')+(otherCardSpent?'트래블월렛 잔액에서 제외했습니다. ':'')+(unknownSpent?'결제수단 미확인 '+fmt(unknownSpent,'JPY')+'은 잔액에 반영 전입니다.':'현금 잔액에는 영수증 없는 추정 지출이 포함돼 있습니다. ')+(unpricedCount?'금액 미확인 지출 '+unpricedCount+'건은 합계와 잔액에서 제외했습니다.':'');
+const observedWallet=Number(walletCard.dataset.observed||0);
+const walletDifference=walletStart-walletSpent-observedWallet;
+document.getElementById('wallet-detail').textContent='충전 '+fmt(walletStart,'JPY')+' − 기록된 사용 '+fmt(walletSpent,'JPY')+' · 마지막 카드 표시 '+fmt(observedWallet,'JPY');
+document.getElementById('funds-note').textContent='현금 잔액에는 추정 지출이 포함됩니다. '+(otherCardSpent?'카드 종류 미확인 지출 '+fmt(otherCardSpent,'JPY')+'은 트래블월렛에서 제외했습니다. ':'')+(walletDifference?'트래블월렛 계산 잔액과 마지막 카드 표시 잔액의 차이 '+fmt(walletDifference,'JPY')+'은 사용처 확인 전입니다. ':'')+(unpricedCount?'두대불전 입장료 등 금액 미확인 '+unpricedCount+'건은 지출 합계에서 제외했습니다.':'')+(unknownSpent?' 결제수단 미확인 지출 '+fmt(unknownSpent,'JPY')+'도 잔액에서 제외했습니다.':'');
 function showBudgetTab(){
  const receipts=location.hash==='#receipts';
  document.getElementById('budget-overview').hidden=receipts;
