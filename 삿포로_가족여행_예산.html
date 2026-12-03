@@ -186,7 +186,7 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 <p class="funds-note" id="funds-note">결제수단별 잔액 계산 중</p>
 <p class="small" style="margin:12px 0 0">예산 원화 환산은 100엔당 840원 · 트래블월렛 추가 충전은 약 60,000엔을 포함해 총 약 130,000엔 · 추가 충전 환율은 100엔당 825원 · 충전액은 지출 합계에 더하지 않습니다.</p>
 <section class="daily-rollup"><h2>날짜별 지출</h2><table><thead><tr><th>날짜</th><th>엔화</th><th>원화</th></tr></thead><tbody><tr><td>11/30 월</td><td id="daily-d1">—</td><td id="daily-d1krw">—</td></tr><tr><td>12/1 화</td><td id="daily-d2">—</td><td>—</td></tr><tr><td>12/2 수</td><td id="daily-d3">—</td><td>—</td></tr><tr><td>12/3 목</td><td id="daily-d4">—</td><td>—</td></tr></tbody></table></section>
-<section class="daily-rollup" aria-label="엔화 지출 분류별 합계"><h2>분류별 엔화 지출</h2><table><thead><tr><th>분류</th><th>엔화</th><th>원화 환산</th></tr></thead><tbody>
+<section class="daily-rollup" aria-label="엔화 지출 분류별 합계" data-refund-estimate="560"><h2>분류별 엔화 지출</h2><table><thead><tr><th>분류</th><th>엔화</th><th>원화 환산</th></tr></thead><tbody>
 <tr><td>숙박</td><td id="category-lodging">—</td><td id="category-lodging-krw">—</td></tr>
 <tr><td>교통</td><td id="category-transport">—</td><td id="category-transport-krw">—</td></tr>
 <tr><td>식비·카페</td><td id="category-food">—</td><td id="category-food-krw">—</td></tr>
@@ -194,7 +194,9 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 <tr><td>관광·입장</td><td id="category-admission">—</td><td id="category-admission-krw">—</td></tr>
 <tr><td>쇼핑·기념품</td><td id="category-shopping">—</td><td id="category-shopping-krw">—</td></tr>
 <tr><td><strong>합계</strong></td><td id="category-total">—</td><td id="category-total-krw">—</td></tr>
-</tbody></table><p class="small">엔화 지출만 분류했습니다. 출발 전 원화 결제와 11/30 원화 지출은 위 요약에 별도로 표시되며, 금액이 확인되지 않은 두대불전 입장료와 면세 환급액은 제외했습니다.</p></section>
+<tr><td>오르골당 면세 환급 예상</td><td id="category-refund">—</td><td id="category-refund-krw">—</td></tr>
+<tr><td><strong>환급 시 예상 순지출</strong></td><td id="category-net">—</td><td id="category-net-krw">—</td></tr>
+</tbody></table><p class="small">엔화 지출만 분류했습니다. 출발 전 원화 결제와 11/30 원화 지출은 위 요약에 별도로 표시됩니다. 오르골당 면세 환급 560엔은 추정액이며 실제 수령 전이므로 지출 합계와 카드 잔액에서 차감하지 않았습니다.</p></section>
 <section class="budget-section" id="before" data-section="before" data-currency="KRW"><div class="section-head"><h2>출발 전</h2><span class="subtotal" id="subtotal-before">—</span></div><p>항공·숙소·투어·출국 준비</p><table class="budget-table"><thead><tr><th>항목</th><th>금액</th><th>결제 상태</th><th>기준·출처</th></tr></thead><tbody>
 <tr data-group="before" data-amount="1800000"><td data-cell="항목">진에어 왕복 항공권 4인</td><td data-cell="금액">1,800,000원</td><td data-cell="결제 상태"><strong class="paid-status">결제 완료</strong></td><td data-cell="기준">사용자 제공 · 약 1,800,000원</td></tr>
 <tr data-group="before" data-amount="630000"><td data-cell="항목">라젠트 스테이 삿포로 오도리 2박</td><td data-cell="금액">630,000원</td><td data-cell="결제 상태"><strong class="paid-status">결제 완료</strong></td><td data-cell="기준">사용자 제공 · 약 630,000원</td></tr>
@@ -243,7 +245,7 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 <tr data-category="transport" data-group="d3" data-amount="1160" data-payment="cash"><td data-cell="항목">난보쿠선 · 마코마나이 → 오도리 · 4명</td><td data-cell="금액">1,160엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/2 정오 무렵 · 1인 290엔 × 4명 · 가는 편 3명분과 별도 · 사용자 제공</td></tr>
 <tr data-category="transport" data-group="d3" data-amount="2000" data-payment="cash"><td data-cell="항목">真106 버스 · 마코마나이역 → 두대불전 · 4명</td><td data-cell="금액">2,000엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/2 · 1인 500엔 × 4명 · 기존 가는 편 기록은 이 영수증으로 교체 · 사용자 제공</td></tr>
 <tr data-category="transport" data-group="d3" data-amount="2000" data-payment="cash"><td data-cell="항목">真108 버스 · 두대불전 → 마코마나이역 · 4명</td><td data-cell="금액">2,000엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/2 11:55 · 1인 500엔 × 4명 · 사용자 제공</td></tr>
-<tr data-category="admission" data-group="d3" data-unpriced="true" data-payment="wallet"><td data-cell="항목">두대불전 입장료</td><td data-cell="금액">금액 미확인</td><td data-cell="결제 상태">트래블월렛 결제</td><td data-cell="기준">12/2 10:43 · 금액 확인 전까지 지출 합계·계산상 잔액에서 제외 · <a href="#receipts">결제 기록 보기</a></td></tr>
+<tr data-category="admission" data-group="d3" data-amount="4000" data-payment="wallet"><td data-cell="항목">두대불전 입장료 · 4인</td><td data-cell="금액">4,000엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/2 10:43 · 1인 1,000엔 × 4명 · 사용자 확인 · <a href="#receipts">결제 기록 보기</a></td></tr>
 <tr data-category="admission" data-group="d3" data-amount="2600" data-payment="wallet"><td data-cell="항목">삿포로 TV타워 · 입장료</td><td data-cell="금액">2,600엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/2 12:00–15:00 · 사용자 제공</td></tr>
 <tr data-category="shopping" data-group="d3" data-amount="1540" data-payment="wallet"><td data-cell="항목">포켓몬센터 삿포로 · 기념품</td><td data-cell="금액">1,540엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/2 12:00–15:00 · 상세 품목 미확인 · 사용자 제공</td></tr>
 <tr data-category="food" data-group="d3" data-amount="972" data-payment="wallet"><td data-cell="항목">스타벅스 · 아이스 아메리카노 Tall 2잔</td><td data-cell="금액">972엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 결제</strong></td><td data-cell="기준">12/2 · 1잔 486엔 · 사용자 제공</td></tr>
@@ -256,16 +258,16 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 </tbody></table></section>
 <section class="budget-section" id="d4" data-section="d4" data-currency="JPY"><div class="section-head"><h2>12/3 목 · 엔화 지출</h2><span class="subtotal" id="subtotal-d4">—</span></div><p>기념품·식품·공항 교통</p><table class="budget-table"><thead><tr><th>항목</th><th>금액</th><th>결제 상태</th><th>기준·출처</th></tr></thead><tbody>
 <tr data-category="shopping" data-group="d4" data-amount="1100" data-payment="cash"><td data-cell="항목">오뎅점 · 엄마 마그넷 기념품</td><td data-cell="금액">1,100엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/3로 잠정 기록 · 정확한 결제일 미확인 · 영수증 미제공 · 사용자 제공</td></tr>
-<tr data-category="shopping" data-group="d4" data-amount="8340" data-payment="othercard"><td data-cell="항목">오타루 오르골당 본관 · 기념품</td><td data-cell="금액">8,340엔</td><td data-cell="결제 상태"><strong class="paid-status">카드 종류 미확인</strong></td><td data-cell="기준">12/3 11:02 · Visa 또는 Mastercard · 면세 환급액 미확인으로 차감 전 · <a href="#receipts">결제 기록 보기</a></td></tr>
+<tr data-category="shopping" data-group="d4" data-amount="8340" data-payment="othercard"><td data-cell="항목">오타루 오르골당 본관 · 기념품</td><td data-cell="금액">8,340엔</td><td data-cell="결제 상태"><strong class="paid-status">카드 종류 미확인</strong></td><td data-cell="기준">12/3 11:02 · Visa 또는 Mastercard · 면세 환급 예상 약 560엔 별도 · <a href="#receipts">결제 기록 보기</a></td></tr>
 <tr data-category="food" data-group="d4" data-amount="1040" data-payment="wallet"><td data-cell="항목">카마에이 공장 직매점 · 식품 1차</td><td data-cell="금액">1,040엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 추정</strong></td><td data-cell="기준">12/3 · 결제 후 표시 잔액 11,273엔 · <a href="#receipts">결제 기록 보기</a></td></tr>
 <tr data-category="food" data-group="d4" data-amount="1296" data-payment="wallet"><td data-cell="항목">카마에이 공장 직매점 · 식품 2차</td><td data-cell="금액">1,296엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 추정</strong></td><td data-cell="기준">12/3 · 결제 후 표시 잔액 9,977엔 · <a href="#receipts">결제 기록 보기</a></td></tr>
 <tr data-category="food" data-group="d4" data-amount="1650" data-payment="wallet"><td data-cell="항목">카마에이 공장 직매점 · 식품 3차</td><td data-cell="금액">1,650엔</td><td data-cell="결제 상태"><strong class="paid-status">트래블월렛 추정</strong></td><td data-cell="기준">12/3 · 결제 후 표시 잔액 8,327엔 · <a href="#receipts">결제 기록 보기</a></td></tr>
 <tr data-category="transport" data-group="d4" data-amount="8160" data-payment="othercard"><td data-cell="항목">JR 오타루 → 신치토세공항 · 승차권 4장</td><td data-cell="금액">8,160엔</td><td data-cell="결제 상태"><strong class="paid-status">카드 종류 미확인</strong></td><td data-cell="기준">12/3 · 1인 평균 2,040엔 · 오타루역 AMV1 · <a href="#receipts">발권 기록 보기</a></td></tr>
 </tbody></table></section>
-<section class="budget-notes"><h2>계산 기준</h2><p>분류별 지출은 엔화 결제만 집계하며, 출발 전 원화 예산과 11/30 원화 지출은 별도입니다. 엔화 환산 기준은 100엔당 840원이며, 트래블월렛 추가 충전에는 사용자가 알려준 100엔당 825원을 적용했습니다. 현지 추가 충전 약 60,000엔은 결제일과 정확한 충전액이 미확인입니다. 현재 트래블월렛 잔액 16,327엔은 사용자가 확인한 값이며, 영수증으로 기록된 거래만 빼서 계산한 잔액과 차이가 있습니다. 준페이 점심 약 9,460엔과 이자카야 약 9,000엔은 추정 지출입니다. 그리즈 호텔 15,724엔은 기존 결제에 영수증 세부 정보를 보강했으며 중복 합산하지 않았습니다. 오타루 오르골당 8,340엔과 공항행 JR 8,160엔은 카드 종류가 미확인입니다. 카마에이 3건은 트래블월렛 결제로 추정됩니다. 두대불전 입장료와 오르골당 면세 환급액은 금액 미확인으로 합계에서 제외했습니다. 현금 10만 엔과 트래블월렛 충전 약 13만 엔은 지출 합계에 더하지 않습니다.</p></section>
+<section class="budget-notes"><h2>계산 기준</h2><p>분류별 지출은 엔화 결제만 집계하며, 출발 전 원화 예산과 11/30 원화 지출은 별도입니다. 엔화 환산 기준은 100엔당 840원이며, 트래블월렛 추가 충전에는 사용자가 알려준 100엔당 825원을 적용했습니다. 현지 추가 충전 약 60,000엔은 결제일과 정확한 충전액이 미확인입니다. 현재 트래블월렛 잔액 16,327엔은 사용자가 확인한 값이며, 기록된 거래만 빼서 계산한 잔액과 차이가 있습니다. 준페이 점심 약 9,460엔과 이자카야 약 9,000엔은 추정 지출입니다. 그리즈 호텔 15,724엔은 기존 결제에 영수증 세부 정보를 보강했으며 중복 합산하지 않았습니다. 오타루 오르골당 8,340엔과 공항행 JR 8,160엔은 카드 종류가 미확인입니다. 카마에이 3건은 트래블월렛 결제로 추정됩니다. 두대불전 입장료 4,000엔은 관광 지출과 트래블월렛 사용액에 포함했습니다. 오르골당 면세 환급 약 560엔은 추정액으로, 실제 수령 전이라 지출·잔액에서 차감하지 않았습니다. 현금 10만 엔과 트래블월렛 충전 약 13만 엔은 지출 합계에 더하지 않습니다.</p></section>
 </div>
 <section id="budget-receipts" class="budget-panel" aria-labelledby="tab-receipts" hidden>
-<p class="receipts-intro">제공받은 영수증·결제 내역을 실제 결제 정보대로 정리했습니다. 준페이 식사 기록은 추정이며, 두대불전 입장료와 면세 환급액은 금액 미확인으로 합계에서 제외했습니다. 그리즈 호텔 15,724엔은 기존 기록에 영수증 정보를 보강한 것으로 다시 더하지 않았습니다.</p>
+<p class="receipts-intro">제공받은 영수증·결제 내역을 실제 결제 정보대로 정리했습니다. 준페이 식사 기록은 추정이며, 오르골당 면세 환급액도 추정입니다. 그리즈 호텔 15,724엔은 기존 기록에 영수증 정보를 보강한 것으로 다시 더하지 않았습니다.</p>
 <div class="receipts-grid">
 <article class="receipt-paper" aria-label="토리톤 스시 영수증">
 <div class="receipt-kicker">SAPPORO · RECEIPT 01</div>
@@ -427,13 +429,13 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 <p class="receipt-foot">현금 · 지불 ¥1,000 · 거스름 ¥706</p>
 </article>
 <article class="receipt-paper" aria-label="두대불전 입장료 결제 기록">
-<div class="receipt-kicker">BIEI · RECEIPT 15</div>
+<div class="receipt-kicker">SAPPORO · ADMISSION RECORD</div>
 <h2>두대불전</h2>
 <p class="receipt-meta">頭大仏殿 · 마코마나이 타키노 영원<br>2026.12.02 10:43</p>
 <hr class="receipt-rule">
-<div class="receipt-row"><span>두대불전 입장료</span><b>금액 미확인</b></div>
-<div class="receipt-row total"><span>합계</span><b>금액 확인 대기</b></div>
-<p class="receipt-foot">트래블월렛 · 금액 확인 후 예산 합산</p>
+<div class="receipt-row"><span>두대불전 입장료 · 1인 ¥1,000 × 4명</span><b>¥4,000</b></div>
+<div class="receipt-row total"><span>합계</span><b>¥4,000</b></div>
+<p class="receipt-foot">트래블월렛 결제 · 사용자 확인 금액</p>
 </article>
 <article class="receipt-paper" aria-label="삿포로 TV타워 입장료 결제 기록">
 <div class="receipt-kicker">SAPPORO · PAYMENT RECORD 16</div>
@@ -523,7 +525,7 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 <p class="receipt-meta">小樽オルゴール堂 本館 · 2026.12.03 11:02<br>영수증 0476399463595</p><hr class="receipt-rule">
 <div class="receipt-row"><span>기념품 · 세부 품목 미확인</span><b>¥8,340</b></div>
 <div class="receipt-row total"><span>합계</span><b>¥8,340</b></div>
-<p class="receipt-foot">Visa 또는 Mastercard · 종류 미확인 · 면세 환급액 미확인</p></article>
+<p class="receipt-foot">Visa 또는 Mastercard · 종류 미확인 · 면세 환급 예상 약 ¥560 (수령 미확인)</p></article>
 <article class="receipt-paper" aria-label="카마에이 첫 번째 결제 기록">
 <div class="receipt-kicker">OTARU · PAYMENT RECORD</div><h2>카마에이 공장 직매점</h2>
 <p class="receipt-meta">かま栄 工場直売店 · 2026.12.03 시간 미확인</p><hr class="receipt-rule">
@@ -605,7 +607,7 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 <p class="receipt-foot">현금 결제 추정 · 세금 별도 부과로 계산</p>
 </article>
 </div>
-<div class="receipt-summary"><span>영수증·결제 내역은 위 예산표에 이미 반영<br><small>면세 환급액·두대불전 입장료 미확인 · 트래블월렛 충전은 지출 합계 제외</small></span><strong>분류별 집계는 예산 현황</strong></div>
+<div class="receipt-summary"><span>영수증·결제 내역은 위 예산표에 이미 반영<br><small>오르골당 면세 환급액 약 ¥560은 수령 전 추정 · 트래블월렛 충전은 지출 합계 제외</small></span><strong>분류별 집계는 예산 현황</strong></div>
 </section>
 </main>
 <script>(function(){
@@ -639,6 +641,11 @@ for(const category of categoryNames){
 }
 document.getElementById('category-total').textContent=(allEstimate?'약 ':'')+fmt(japan,'JPY');
 document.getElementById('category-total-krw').textContent=(allEstimate?'약 ':'')+fmt(japan*840/100,'KRW');
+const refundEstimate=Number(document.querySelector('[data-refund-estimate]').dataset.refundEstimate);
+document.getElementById('category-refund').textContent='약 −'+fmt(refundEstimate,'JPY');
+document.getElementById('category-refund-krw').textContent='약 −'+fmt(refundEstimate*840/100,'KRW');
+document.getElementById('category-net').textContent='약 '+fmt(japan-refundEstimate,'JPY');
+document.getElementById('category-net-krw').textContent='약 '+fmt((japan-refundEstimate)*840/100,'KRW');
 const paidBy=method=>yenRows.filter(row=>row.dataset.payment===method).reduce((sum,row)=>sum+Number(row.dataset.amount),0);
 const cashStart=Number(document.querySelector('.fund-card.cash').dataset.start);
 const walletCard=document.querySelector('.fund-card.wallet');
@@ -658,7 +665,7 @@ const latestLoaded=Number(walletCard.dataset.latestLoaded||0);
 const walletDifference=walletStart-walletSpent-observedWallet;
 document.getElementById('wallet-balance').textContent=fmt(observedWallet,'JPY');
 document.getElementById('wallet-detail').textContent='사용자 확인 잔액 · 총 충전 약 '+fmt(walletStart,'JPY')+' · 기록된 결제 '+fmt(walletSpent,'JPY');
-document.getElementById('funds-note').textContent='현금 잔액에는 추정 지출이 포함됩니다. '+(otherCardSpent?'카드 종류 미확인 지출 '+fmt(otherCardSpent,'JPY')+'은 트래블월렛에서 제외했습니다. ':'')+'트래블월렛 기록상 계산 잔액은 약 '+fmt(walletStart-walletSpent,'JPY')+'이며 확인 잔액과 약 '+fmt(Math.abs(walletDifference),'JPY')+' 차이납니다. '+(previousObservedWallet&&latestLoaded?'이전 확인 잔액 '+fmt(previousObservedWallet,'JPY')+'에서 추가 충전 후 현재까지 약 '+fmt(previousObservedWallet+latestLoaded-observedWallet,'JPY')+'이 사용된 것으로 추정됩니다. ':'')+(unpricedCount?'두대불전 입장료 등 금액 미확인 '+unpricedCount+'건은 지출 합계에서 제외했습니다.':'')+(unknownSpent?' 결제수단 미확인 지출 '+fmt(unknownSpent,'JPY')+'도 잔액에서 제외했습니다.':'');
+document.getElementById('funds-note').textContent='현금 잔액에는 추정 지출이 포함됩니다. '+(otherCardSpent?'카드 종류 미확인 지출 '+fmt(otherCardSpent,'JPY')+'은 트래블월렛에서 제외했습니다. ':'')+'트래블월렛 기록상 계산 잔액은 약 '+fmt(walletStart-walletSpent,'JPY')+'이며 확인 잔액과 약 '+fmt(Math.abs(walletDifference),'JPY')+' 차이납니다. '+(previousObservedWallet&&latestLoaded?'이전 확인 잔액 '+fmt(previousObservedWallet,'JPY')+'에서 추가 충전 후 현재까지 약 '+fmt(previousObservedWallet+latestLoaded-observedWallet,'JPY')+'이 사용된 것으로 추정됩니다. ':'')+(unpricedCount?'금액 미확인 지출 '+unpricedCount+'건은 지출 합계에서 제외했습니다. ':'')+'오르골당 면세 환급 예상액은 실제 수령 전이라 잔액에 반영하지 않았습니다.'+(unknownSpent?' 결제수단 미확인 지출 '+fmt(unknownSpent,'JPY')+'도 잔액에서 제외했습니다.':'');
 function showBudgetTab(){
  const receipts=location.hash==='#receipts';
  document.getElementById('budget-overview').hidden=receipts;
