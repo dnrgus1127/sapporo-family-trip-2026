@@ -166,19 +166,20 @@ table{width:100%;min-width:0;border-collapse:collapse}th{text-align:left;font-si
 .budget-table td:nth-child(2){font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .budget-table td:last-child{overflow-wrap:anywhere}
 .budget-section:has(tbody:empty){display:none}
+.category-rollup table{max-width:760px}.category-rollup td:first-child{width:150px}.category-rollup td strong{display:block;font-size:15px}.category-rollup td small{display:block;color:#67716b;font-size:11px;line-height:1.5}@media(max-width:420px){.category-rollup td:first-child{width:112px}.category-rollup td strong{font-size:14px}}
 @media screen and (max-width:780px){.budget-table td:nth-child(2){font-size:15px}}
 </style><meta name="robots" content="noindex,nofollow"><style>
 html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 .budget-gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#f5f8f6;color:#223e30}
 .budget-unlocked .budget-gate{display:none!important}.budget-lock-card{width:100%;max-width:390px;padding:30px 26px;background:white;border:1px solid #d5e2da;border-radius:14px;box-shadow:0 8px 28px #25433312}
 .budget-lock-card h1{margin:0 0 5px;font-size:25px}.budget-lock-card p{margin:0 0 20px;color:#64766b;font-size:14px}.budget-lock-card label{display:block;font-weight:700;margin-bottom:6px}.budget-lock-card input{width:100%;height:48px;padding:8px 12px;border:1px solid #a9bbb0;border-radius:6px;font-size:18px;letter-spacing:.2em}.budget-lock-card button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:6px;background:#315b46;color:white;font-size:16px;font-weight:700}.budget-lock-card .budget-error{min-height:1.5em;margin:8px 0;color:#a52c27;font-size:13px}.budget-lock-card a{color:#315b46;font-size:14px}@media print{.budget-gate{display:none}}
-</style><link rel="stylesheet" href="accessibility.css?v=1"><script src="accessibility.js?v=1"></script><link rel="stylesheet" href="offline.css?v=1"><link rel="stylesheet" href="receipts.css?v=1"><script src="offline.js?v=1" defer></script></head><body><div class="budget-gate"><div class="budget-lock-card"><h1>예산 페이지</h1><p>비밀번호를 입력해 주세요.</p><form id="budget-lock-form"><label for="budget-password">비밀번호</label><input id="budget-password" type="password" inputmode="numeric" autocomplete="off" maxlength="4" required><button type="submit">확인</button><p class="budget-error" role="alert"></p></form><a href="삿포로_가족여행_가이드북.html">← 가이드북으로 돌아가기</a></div></div><header><h1>여행 예산</h1><p>2026년 11월 30일–12월 3일 · 4인 가족 · 2026년 12월 2일 기준</p></header>
+</style><link rel="stylesheet" href="accessibility.css?v=1"><script src="accessibility.js?v=1"></script><link rel="stylesheet" href="offline.css?v=1"><link rel="stylesheet" href="receipts.css?v=1"><script src="offline.js?v=1" defer></script></head><body><div class="budget-gate"><div class="budget-lock-card"><h1>예산 페이지</h1><p>비밀번호를 입력해 주세요.</p><form id="budget-lock-form"><label for="budget-password">비밀번호</label><input id="budget-password" type="password" inputmode="numeric" autocomplete="off" maxlength="4" required><button type="submit">확인</button><p class="budget-error" role="alert"></p></form><a href="삿포로_가족여행_가이드북.html">← 가이드북으로 돌아가기</a></div></div><header><h1>여행 총 사용 금액</h1><p>2026년 11월 30일–12월 3일 · 4인 가족 · 2026년 12월 4일 정산</p></header>
 <nav class="toolbar" aria-label="여행 페이지"><a href="삿포로_가족여행_가이드북.html">가이드북</a><a href="삿포로_가족여행_일정표.html">날짜별 일정</a><a href="삿포로_가족여행_체크리스트.html">준비·짐</a><a href="삿포로_가족여행_입국_면세_가이드.html">입국·면세 가이드</a><a href="삿포로_가족여행_일본어.html">여행 일본어</a><a href="삿포로_가족여행_예산.html" class="active">예산</a><button type="button" onclick="window.print()">인쇄/PDF</button></nav>
 <main>
-<nav class="budget-tabs" aria-label="예산 화면"><a id="tab-overview" href="#overview" aria-current="page">예산 현황</a><a id="tab-receipts" href="#receipts">영수증</a></nav>
+<nav class="budget-tabs" aria-label="예산 화면"><a id="tab-overview" href="#overview" aria-current="page">지출 현황</a><a id="tab-receipts" href="#receipts">영수증</a></nav>
 <div id="budget-overview" class="budget-panel" aria-labelledby="tab-overview">
-<p class="budget-intro">4인 가족 여행 예산입니다. 확인된 지출은 결제 완료로 표시했습니다. 출발 전 항목 중 일부는 대략 금액이며, 환전한 엔화는 보유 현금으로 지출 합계에 더하지 않습니다.</p>
-<div class="summary"><div><span>출발 전</span><strong id="sum-before">—</strong></div><div><span>원화 지출</span><strong id="sum-domestic">—</strong></div><div><span>엔화 지출</span><strong id="sum-japan">—</strong><small id="sum-japan-krw">—</small></div><div><span>전체 예산</span><strong id="sum-all">—</strong></div></div>
+<p class="budget-intro">4인 가족 여행에서 기록한 실제 결제 금액입니다. 일부 금액은 추정치이며, 환전액과 결제되지 않은 예상 비용은 총 사용 금액에 포함하지 않습니다.</p>
+<div class="summary"><div><span>출발 전 원화 사용</span><strong id="sum-before">—</strong></div><div><span>현장 원화 사용</span><strong id="sum-domestic">—</strong></div><div><span>현지 엔화 사용</span><strong id="sum-japan">—</strong><small id="sum-japan-krw">—</small></div><div><span>총 사용 금액</span><strong id="sum-all">—</strong></div></div>
 <section class="funds-grid" aria-label="엔화 보유 잔액">
 <div class="fund-card cash" data-start="100000"><span>가져온 엔화 현금</span><strong id="cash-balance">—</strong><small id="cash-detail">잔액 계산 중</small></div>
 <div class="fund-card wallet" data-start="50000" data-loaded="59500" data-observed="16327"><span>트래블월렛 장부상 잔액</span><strong id="wallet-balance">—</strong><small id="wallet-detail">잔액 계산 중</small></div>
@@ -186,23 +187,24 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 <p class="funds-note" id="funds-note">결제수단별 잔액 계산 중</p>
 <p class="small" style="margin:12px 0 0">예산 원화 환산은 100엔당 840원 · 트래블월렛 총 충전액 109,500엔 · 추가 충전 환율은 100엔당 825원 · 충전액은 지출 합계에 더하지 않습니다.</p>
 <section class="daily-rollup"><h2>날짜별 지출</h2><table><thead><tr><th>날짜</th><th>엔화</th><th>원화</th></tr></thead><tbody><tr><td>11/30 월</td><td id="daily-d1">—</td><td id="daily-d1krw">—</td></tr><tr><td>12/1 화</td><td id="daily-d2">—</td><td>—</td></tr><tr><td>12/2 수</td><td id="daily-d3">—</td><td>—</td></tr><tr><td>12/3 목</td><td id="daily-d4">—</td><td>—</td></tr></tbody></table></section>
-<section class="daily-rollup" aria-label="엔화 지출 분류별 합계" data-refund-estimate="560"><h2>분류별 엔화 지출</h2><table><thead><tr><th>분류</th><th>엔화</th><th>원화 환산</th></tr></thead><tbody>
-<tr><td>숙박</td><td id="category-lodging">—</td><td id="category-lodging-krw">—</td></tr>
-<tr><td>교통</td><td id="category-transport">—</td><td id="category-transport-krw">—</td></tr>
-<tr><td>식비·카페</td><td id="category-food">—</td><td id="category-food-krw">—</td></tr>
-<tr><td>편의점</td><td id="category-convenience">—</td><td id="category-convenience-krw">—</td></tr>
-<tr><td>관광·입장</td><td id="category-admission">—</td><td id="category-admission-krw">—</td></tr>
-<tr><td>쇼핑·기념품</td><td id="category-shopping">—</td><td id="category-shopping-krw">—</td></tr>
-<tr><td><strong>합계</strong></td><td id="category-total">—</td><td id="category-total-krw">—</td></tr>
-<tr><td>오르골당 면세 환급 예상</td><td id="category-refund">—</td><td id="category-refund-krw">—</td></tr>
-<tr><td><strong>환급 시 예상 순지출</strong></td><td id="category-net">—</td><td id="category-net-krw">—</td></tr>
-</tbody></table><p class="small">엔화 지출만 분류했습니다. 출발 전 원화 결제와 11/30 원화 지출은 위 요약에 별도로 표시됩니다. 오르골당 면세 환급 560엔은 추정액이며 실제 수령 전이므로 지출 합계와 카드 잔액에서 차감하지 않았습니다.</p></section>
-<section class="budget-section" id="before" data-section="before" data-currency="KRW"><div class="section-head"><h2>출발 전</h2><span class="subtotal" id="subtotal-before">—</span></div><p>항공·숙소·투어·출국 준비</p><table class="budget-table"><thead><tr><th>항목</th><th>금액</th><th>결제 상태</th><th>기준·출처</th></tr></thead><tbody>
-<tr data-group="before" data-amount="1800000"><td data-cell="항목">진에어 왕복 항공권 4인</td><td data-cell="금액">1,800,000원</td><td data-cell="결제 상태"><strong class="paid-status">결제 완료</strong></td><td data-cell="기준">사용자 제공 · 약 1,800,000원</td></tr>
-<tr data-group="before" data-amount="630000"><td data-cell="항목">라젠트 스테이 삿포로 오도리 2박</td><td data-cell="금액">630,000원</td><td data-cell="결제 상태"><strong class="paid-status">결제 완료</strong></td><td data-cell="기준">사용자 제공 · 약 630,000원</td></tr>
-<tr data-group="before" data-amount="150000"><td data-cell="항목">그리즈 프리미엄 호텔 오타루 1박</td><td data-cell="금액">150,000원</td><td data-cell="결제 상태">—</td><td data-cell="기준">사용자 제공 · 약 150,000원</td></tr>
-<tr data-group="before" data-amount="384000"><td data-cell="항목">비에이 투어 4인</td><td data-cell="금액">384,000원</td><td data-cell="결제 상태"><strong class="paid-status">결제 완료</strong></td><td data-cell="기준">예약 완료 · 사용자 제공 <a href="https://experiences.myrealtrip.com/products/3417852" target="_blank" rel="noopener">출처</a></td></tr>
-<tr data-group="before" data-amount="80000"><td data-cell="항목">여행자보험</td><td data-cell="금액">80,000원</td><td data-cell="결제 상태">—</td><td data-cell="기준">항공+보험 총 1,880,000원 중 항공 1,800,000원의 차액</td></tr>
+<section class="daily-rollup category-rollup" aria-label="원화와 엔화를 합친 분류별 총 사용 금액" data-refund-estimate="560"><h2>분류별 총 사용 금액</h2><table><thead><tr><th>분류</th><th>원화 사용액 · 엔화 환산 포함</th></tr></thead><tbody>
+<tr><td>항공</td><td><strong id="category-flight">—</strong><small id="category-flight-detail"></small></td></tr>
+<tr><td>숙박</td><td><strong id="category-lodging">—</strong><small id="category-lodging-detail"></small></td></tr>
+<tr><td>관광·투어·입장</td><td><strong id="category-admission">—</strong><small id="category-admission-detail"></small></td></tr>
+<tr><td>교통</td><td><strong id="category-transport">—</strong><small id="category-transport-detail"></small></td></tr>
+<tr><td>식비·카페</td><td><strong id="category-food">—</strong><small id="category-food-detail"></small></td></tr>
+<tr><td>편의점</td><td><strong id="category-convenience">—</strong><small id="category-convenience-detail"></small></td></tr>
+<tr><td>쇼핑·기념품</td><td><strong id="category-shopping">—</strong><small id="category-shopping-detail"></small></td></tr>
+<tr><td>여행자보험</td><td><strong id="category-insurance">—</strong><small id="category-insurance-detail"></small></td></tr>
+<tr><td><strong>총 사용 금액</strong></td><td><strong id="category-total">—</strong><small id="category-total-detail"></small></td></tr>
+<tr><td>오르골당 면세 환급 예상</td><td id="category-refund">—</td></tr>
+<tr><td><strong>환급 시 예상 순지출</strong></td><td id="category-net">—</td></tr>
+</tbody></table><p class="small">원화 결제와 엔화 지출을 합쳐 표시했습니다. 엔화 환산은 100엔당 840원입니다. 오르골당 면세 환급 560엔은 추정액이며 실제 수령 전이므로 총 사용액과 카드 잔액에서 차감하지 않았습니다.</p></section>
+<section class="budget-section" id="before" data-section="before" data-currency="KRW"><div class="section-head"><h2>출발 전</h2><span class="subtotal" id="subtotal-before">—</span></div><p>항공·숙소·투어·보험 결제</p><table class="budget-table"><thead><tr><th>항목</th><th>금액</th><th>결제 상태</th><th>기준·출처</th></tr></thead><tbody>
+<tr data-category="flight" data-group="before" data-amount="1800000" data-estimated="true"><td data-cell="항목">진에어 왕복 항공권 4인</td><td data-cell="금액">약 1,800,000원</td><td data-cell="결제 상태"><strong class="paid-status">결제 완료</strong></td><td data-cell="기준">사용자 제공 · 항공+보험 합계 1,880,000원의 항공료 추정액</td></tr>
+<tr data-category="lodging" data-group="before" data-amount="590000"><td data-cell="항목">라젠트 스테이 삿포로 오도리 · 스타일 5 · 2박</td><td data-cell="금액">590,000원</td><td data-cell="결제 상태"><strong class="paid-status">결제 완료</strong></td><td data-cell="기준">사용자 정정 · 590,000원</td></tr>
+<tr data-category="admission" data-group="before" data-amount="384000"><td data-cell="항목">비에이 투어 4인</td><td data-cell="금액">384,000원</td><td data-cell="결제 상태"><strong class="paid-status">결제 완료</strong></td><td data-cell="기준">예약 완료 · 사용자 제공 <a href="https://experiences.myrealtrip.com/products/3417852" target="_blank" rel="noopener">출처</a></td></tr>
+<tr data-category="insurance" data-group="before" data-amount="80000" data-estimated="true"><td data-cell="항목">여행자보험</td><td data-cell="금액">약 80,000원</td><td data-cell="결제 상태"><strong class="paid-status">항공+보험 합계에 포함</strong></td><td data-cell="기준">항공+보험 총 1,880,000원 중 항공료 추정액 1,800,000원의 차액</td></tr>
 </tbody></table></section>
 <section class="budget-section" id="d1" data-section="d1" data-currency="JPY"><div class="section-head"><h2>11/30 월 · 엔화 지출</h2><span class="subtotal" id="subtotal-d1">—</span></div><p>교통·숙박·식비·편의점</p><table class="budget-table"><thead><tr><th>항목</th><th>금액</th><th>결제 상태</th><th>기준·출처</th></tr></thead><tbody>
 <tr data-category="transport" data-group="d1" data-amount="4920" data-payment="cash"><td data-cell="항목">JR 신치토세공항 → 삿포로 · 4인 자유석</td><td data-cell="금액">4,920엔</td><td data-cell="결제 상태"><strong class="paid-status">발권 완료</strong></td><td data-cell="기준">11/30 17:06 출발편 · 자유석 1인 1,230엔 × 4명 · 사용자 제공</td></tr>
@@ -213,9 +215,9 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 <tr data-category="transport" data-group="d1" data-amount="630" data-payment="cash"><td data-cell="항목">지하철 오도리역 → 삿포로역</td><td data-cell="금액">630엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">11/30 · 총액 630엔 · 사용자 제공</td></tr>
 </tbody></table></section>
 <section class="budget-section" id="d1krw" data-section="d1krw" data-currency="KRW"><div class="section-head"><h2>11/30 월 · 원화 지출</h2><span class="subtotal" id="subtotal-d1krw">—</span></div><p>식비·택시</p><table class="budget-table"><thead><tr><th>항목</th><th>금액</th><th>결제 상태</th><th>기준·출처</th></tr></thead><tbody>
-<tr data-group="d1krw" data-amount="49000"><td data-cell="항목">김해공항 국제선 3층 플레이팅 점심 · 4인</td><td data-cell="금액">49,000원</td><td data-cell="결제 상태"><strong class="paid-status">결제 완료</strong></td><td data-cell="기준">11/30 11:30 · 하나 아멕스 카드 · 사용자 제공<br>추억의 왕돈까스 13,500원 · 돌솥비빔밥 12,000원 · 해물순두부반상 16,000원 · 참치마요토핑김밥 7,500원<br>부가세 4,454원 포함 · 1인 평균 12,250원</td></tr>
-<tr data-group="d1krw" data-amount="10600"><td data-cell="항목">투썸플레이스 아이스 아메리카노 2잔</td><td data-cell="금액">10,600원</td><td data-cell="결제 상태"><strong class="paid-status">결제 완료</strong></td><td data-cell="기준">11/30 12:26 · 사용자 제공 · 1잔당 5,300원</td></tr>
-<tr data-group="d1krw" data-amount="22000"><td data-cell="항목">택시비</td><td data-cell="금액">22,000원</td><td data-cell="결제 상태"><strong class="paid-status">지출 완료</strong></td><td data-cell="기준">11/30 · 사용자 제공</td></tr>
+<tr data-category="food" data-group="d1krw" data-amount="49000"><td data-cell="항목">김해공항 국제선 3층 플레이팅 점심 · 4인</td><td data-cell="금액">49,000원</td><td data-cell="결제 상태"><strong class="paid-status">결제 완료</strong></td><td data-cell="기준">11/30 11:30 · 하나 아멕스 카드 · 사용자 제공<br>추억의 왕돈까스 13,500원 · 돌솥비빔밥 12,000원 · 해물순두부반상 16,000원 · 참치마요토핑김밥 7,500원<br>부가세 4,454원 포함 · 1인 평균 12,250원</td></tr>
+<tr data-category="food" data-group="d1krw" data-amount="10600"><td data-cell="항목">투썸플레이스 아이스 아메리카노 2잔</td><td data-cell="금액">10,600원</td><td data-cell="결제 상태"><strong class="paid-status">결제 완료</strong></td><td data-cell="기준">11/30 12:26 · 사용자 제공 · 1잔당 5,300원</td></tr>
+<tr data-category="transport" data-group="d1krw" data-amount="22000"><td data-cell="항목">택시비</td><td data-cell="금액">22,000원</td><td data-cell="결제 상태"><strong class="paid-status">지출 완료</strong></td><td data-cell="기준">11/30 · 사용자 제공</td></tr>
 </tbody></table></section>
 <section class="budget-section" id="d2" data-section="d2" data-currency="JPY"><div class="section-head"><h2>12/1 화 · 엔화 지출</h2><span class="subtotal" id="subtotal-d2">—</span></div><p>식비·편의점·우산·교통·비에이 투어·쇼핑·호텔</p><table class="budget-table"><thead><tr><th>항목</th><th>금액</th><th>결제 상태</th><th>기준·출처</th></tr></thead><tbody>
 <tr data-category="food" data-group="d2" data-amount="5491" data-payment="cash"><td data-cell="항목">이자카야 후지산 · 3인</td><td data-cell="금액">5,491엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/1 00:22 · 소비세 포함 · 영수증 텍스트 제공 · <a href="#receipts">영수증 보기</a></td></tr>
@@ -268,7 +270,7 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 <tr data-category="shopping" data-group="d4" data-amount="3200" data-payment="cash"><td data-cell="항목">공항 면세점 · 술 2병</td><td data-cell="금액">3,200엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/3 · 1병 1,600엔 × 2병 · 사용자 제공</td></tr>
 <tr data-category="food" data-group="d4" data-amount="1040" data-payment="cash"><td data-cell="항목">공항 면세점 · 아이스크림</td><td data-cell="금액">1,040엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/3 · 사용자 제공</td></tr>
 </tbody></table></section>
-<section class="budget-notes"><h2>계산 기준</h2><p>분류별 지출은 엔화 결제만 집계하며, 출발 전 원화 예산과 11/30 원화 지출은 별도입니다. 엔화 환산 기준은 100엔당 840원이며, 트래블월렛 추가 충전에는 사용자가 알려준 100엔당 825원을 적용했습니다. 트래블월렛 총 충전 109,500엔을 기준으로 기존 기록 70,000엔을 제외한 현지 추가 충전액 39,500엔을 역산했으며, 정확한 충전일은 미확인입니다. 트래블월렛 잔액은 총 충전액에서 기록된 결제 실적을 뺀 장부상 금액입니다. 마지막 확인 잔액 16,327엔과는 기준 시점 및 누락 거래가 미확인이라 차이가 있습니다. 12/2 밤 토리아 오토리 모츠나베 12,562엔은 트래블월렛 지출로 별도 반영했습니다. 준페이 점심 약 9,460엔과 12/1 밤 이자카야 약 9,000엔은 추정 지출입니다. 12/3 신치토세공항 스시는 7,150엔으로 정정했으며 영수증 수령 후 세부 내용을 보완합니다. 그리즈 호텔 15,724엔은 기존 결제에 영수증 세부 정보를 보강했으며 중복 합산하지 않았습니다. 오타루 오르골당 8,340엔, 카마에이 3건, 공항행 JR 8,160엔은 트래블월렛 결제로 확인됐습니다. 두대불전 입장료 4,000엔은 관광 지출과 트래블월렛 사용액에 포함했습니다. 오르골당 면세 환급 약 560엔은 추정액으로, 실제 수령 전이라 지출·잔액에서 차감하지 않았습니다. 현금 10만 엔과 트래블월렛 충전 109,500엔은 지출 합계에 더하지 않습니다.</p></section>
+<section class="budget-notes"><h2>계산 기준</h2><p>분류별 총 사용 금액은 출발 전·현장 원화 결제와 엔화 결제를 함께 집계합니다. 오타루 호텔 150,000원 예상액은 실제 15,724엔 결제와 중복되어 제외했습니다. 보험료 80,000원은 항공+보험 합계 1,880,000원에서 역산한 금액입니다. 엔화 환산 기준은 100엔당 840원이며, 트래블월렛 추가 충전에는 사용자가 알려준 100엔당 825원을 적용했습니다. 트래블월렛 총 충전 109,500엔을 기준으로 기존 기록 70,000엔을 제외한 현지 추가 충전액 39,500엔을 역산했으며, 정확한 충전일은 미확인입니다. 트래블월렛 잔액은 총 충전액에서 기록된 결제 실적을 뺀 장부상 금액입니다. 마지막 확인 잔액 16,327엔과는 기준 시점 및 누락 거래가 미확인이라 차이가 있습니다. 12/2 밤 토리아 오토리 모츠나베 12,562엔은 트래블월렛 지출로 별도 반영했습니다. 준페이 점심 약 9,460엔과 12/1 밤 이자카야 약 9,000엔은 추정 지출입니다. 12/3 신치토세공항 스시는 7,150엔으로 정정했으며 영수증 수령 후 세부 내용을 보완합니다. 그리즈 호텔 15,724엔은 기존 결제에 영수증 세부 정보를 보강했으며 중복 합산하지 않았습니다. 오타루 오르골당 8,340엔, 카마에이 3건, 공항행 JR 8,160엔은 트래블월렛 결제로 확인됐습니다. 두대불전 입장료 4,000엔은 관광 지출과 트래블월렛 사용액에 포함했습니다. 오르골당 면세 환급 약 560엔은 추정액으로, 실제 수령 전이라 지출·잔액에서 차감하지 않았습니다. 현금 10만 엔과 트래블월렛 충전 109,500엔은 지출 합계에 더하지 않습니다. 분류별 원화 환산액은 항목별 반올림 때문에 표시 합계와 1원 차이가 날 수 있습니다.</p></section>
 </div>
 <section id="budget-receipts" class="budget-panel" aria-labelledby="tab-receipts" hidden>
 <p class="receipts-intro">제공받은 영수증·결제 내역을 정리했습니다. 준페이와 토리아 오토리의 메뉴별 기록은 실제 영수증 없이 재구성했으며, 오르골당 면세 환급액도 추정입니다. 그리즈 호텔 15,724엔은 기존 기록에 영수증 정보를 보강한 것으로 다시 더하지 않았습니다.</p>
@@ -645,32 +647,33 @@ for(const row of document.querySelectorAll('tr[data-group][data-amount]')){
 for(const section of document.querySelectorAll('[data-section]')){
   document.getElementById('subtotal-'+section.dataset.section).textContent=(section.querySelector('[data-estimated="true"]')?'약 ':'')+fmt(sums[section.dataset.section]||0,section.dataset.currency);
 }
-const before=sums.before||0, domestic=sums.d1krw||0, after=sums.after||0;
+const before=sums.before||0, domestic=sums.d1krw||0;
 const japan=['d1','d2','d3','d4'].reduce((total,group)=>total+(sums[group]||0),0);
 for(const group of ['d1','d2','d3','d4'])document.getElementById('daily-'+group).textContent=sums[group]?(document.querySelector('tr[data-group="'+group+'"][data-estimated="true"]')?'약 ':'')+fmt(sums[group],'JPY'):'—';
 document.getElementById('daily-d1krw').textContent=fmt(domestic,'KRW');
-document.getElementById('sum-before').textContent=fmt(before,'KRW');
+document.getElementById('sum-before').textContent='약 '+fmt(before,'KRW');
 document.getElementById('sum-domestic').textContent=fmt(domestic,'KRW');
 const allEstimate=document.querySelector('[data-estimated="true"]')!==null;
 document.getElementById('sum-japan').textContent=(allEstimate?'약 ':'')+fmt(japan,'JPY');
 document.getElementById('sum-japan-krw').textContent='환산 '+(allEstimate?'약 ':'')+fmt(japan*840/100,'KRW');
-document.getElementById('sum-all').textContent=(allEstimate?'약 ':'')+fmt(before+domestic+after+japan*840/100,'KRW');
+const totalSpent=before+domestic+japan*840/100;
+document.getElementById('sum-all').textContent=(allEstimate?'약 ':'')+fmt(totalSpent,'KRW');
 const yenRows=[...document.querySelectorAll('[data-currency="JPY"] tr[data-amount]')];
-const categoryNames=['lodging','transport','food','convenience','admission','shopping'];
+const krwRows=[...document.querySelectorAll('[data-currency="KRW"] tr[data-amount]')];
+const categoryNames=['flight','lodging','admission','transport','food','convenience','shopping','insurance'];
 for(const category of categoryNames){
- const rows=yenRows.filter(row=>row.dataset.category===category);
- const amount=rows.reduce((sum,row)=>sum+Number(row.dataset.amount),0);
+ const rows=[...krwRows,...yenRows].filter(row=>row.dataset.category===category);
+ const krw=rows.filter(row=>row.closest('[data-currency]')?.dataset.currency==='KRW').reduce((sum,row)=>sum+Number(row.dataset.amount),0);
+ const yen=rows.filter(row=>row.closest('[data-currency]')?.dataset.currency==='JPY').reduce((sum,row)=>sum+Number(row.dataset.amount),0);
  const prefix=rows.some(row=>row.dataset.estimated==='true')?'약 ':'';
- document.getElementById('category-'+category).textContent=prefix+fmt(amount,'JPY');
- document.getElementById('category-'+category+'-krw').textContent=prefix+fmt(amount*840/100,'KRW');
+ document.getElementById('category-'+category).textContent=prefix+fmt(krw+yen*840/100,'KRW');
+ document.getElementById('category-'+category+'-detail').textContent=[krw?'원화 결제 '+fmt(krw,'KRW'):'',yen?'엔화 '+fmt(yen,'JPY')+' · 환산 '+fmt(yen*840/100,'KRW'):''].filter(Boolean).join(' + ');
 }
-document.getElementById('category-total').textContent=(allEstimate?'약 ':'')+fmt(japan,'JPY');
-document.getElementById('category-total-krw').textContent=(allEstimate?'약 ':'')+fmt(japan*840/100,'KRW');
+document.getElementById('category-total').textContent=(allEstimate?'약 ':'')+fmt(totalSpent,'KRW');
+document.getElementById('category-total-detail').textContent='원화 결제 '+fmt(before+domestic,'KRW')+' + 엔화 '+fmt(japan,'JPY')+' · 환산 '+fmt(japan*840/100,'KRW');
 const refundEstimate=Number(document.querySelector('[data-refund-estimate]').dataset.refundEstimate);
-document.getElementById('category-refund').textContent='약 −'+fmt(refundEstimate,'JPY');
-document.getElementById('category-refund-krw').textContent='약 −'+fmt(refundEstimate*840/100,'KRW');
-document.getElementById('category-net').textContent='약 '+fmt(japan-refundEstimate,'JPY');
-document.getElementById('category-net-krw').textContent='약 '+fmt((japan-refundEstimate)*840/100,'KRW');
+document.getElementById('category-refund').textContent='약 −'+fmt(refundEstimate*840/100,'KRW')+' (−'+fmt(refundEstimate,'JPY')+')';
+document.getElementById('category-net').textContent='약 '+fmt(totalSpent-refundEstimate*840/100,'KRW');
 const paidBy=method=>yenRows.filter(row=>row.dataset.payment===method).reduce((sum,row)=>sum+Number(row.dataset.amount),0);
 const cashStart=Number(document.querySelector('.fund-card.cash').dataset.start);
 const walletCard=document.querySelector('.fund-card.wallet');
