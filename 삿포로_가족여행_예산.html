@@ -181,10 +181,10 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 <div class="summary"><div><span>출발 전</span><strong id="sum-before">—</strong></div><div><span>원화 지출</span><strong id="sum-domestic">—</strong></div><div><span>엔화 지출</span><strong id="sum-japan">—</strong><small id="sum-japan-krw">—</small></div><div><span>전체 예산</span><strong id="sum-all">—</strong></div></div>
 <section class="funds-grid" aria-label="엔화 보유 잔액">
 <div class="fund-card cash" data-start="100000"><span>가져온 엔화 현금</span><strong id="cash-balance">—</strong><small id="cash-detail">잔액 계산 중</small></div>
-<div class="fund-card wallet" data-start="50000" data-loaded="80000" data-observed="16327" data-previous-observed="8327" data-latest-loaded="60000"><span>트래블월렛 마지막 확인 잔액</span><strong id="wallet-balance">—</strong><small id="wallet-detail">잔액 계산 중</small></div>
+<div class="fund-card wallet" data-start="50000" data-loaded="59500" data-observed="16327"><span>트래블월렛 장부상 잔액</span><strong id="wallet-balance">—</strong><small id="wallet-detail">잔액 계산 중</small></div>
 </section>
 <p class="funds-note" id="funds-note">결제수단별 잔액 계산 중</p>
-<p class="small" style="margin:12px 0 0">예산 원화 환산은 100엔당 840원 · 트래블월렛 추가 충전은 약 60,000엔을 포함해 총 약 130,000엔 · 추가 충전 환율은 100엔당 825원 · 충전액은 지출 합계에 더하지 않습니다.</p>
+<p class="small" style="margin:12px 0 0">예산 원화 환산은 100엔당 840원 · 트래블월렛 총 충전액 109,500엔 · 추가 충전 환율은 100엔당 825원 · 충전액은 지출 합계에 더하지 않습니다.</p>
 <section class="daily-rollup"><h2>날짜별 지출</h2><table><thead><tr><th>날짜</th><th>엔화</th><th>원화</th></tr></thead><tbody><tr><td>11/30 월</td><td id="daily-d1">—</td><td id="daily-d1krw">—</td></tr><tr><td>12/1 화</td><td id="daily-d2">—</td><td>—</td></tr><tr><td>12/2 수</td><td id="daily-d3">—</td><td>—</td></tr><tr><td>12/3 목</td><td id="daily-d4">—</td><td>—</td></tr></tbody></table></section>
 <section class="daily-rollup" aria-label="엔화 지출 분류별 합계" data-refund-estimate="560"><h2>분류별 엔화 지출</h2><table><thead><tr><th>분류</th><th>엔화</th><th>원화 환산</th></tr></thead><tbody>
 <tr><td>숙박</td><td id="category-lodging">—</td><td id="category-lodging-krw">—</td></tr>
@@ -267,7 +267,7 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 <tr data-category="shopping" data-group="d4" data-amount="3200" data-payment="cash"><td data-cell="항목">공항 면세점 · 술 2병</td><td data-cell="금액">3,200엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/3 · 1병 1,600엔 × 2병 · 사용자 제공</td></tr>
 <tr data-category="food" data-group="d4" data-amount="1040" data-payment="cash"><td data-cell="항목">공항 면세점 · 아이스크림</td><td data-cell="금액">1,040엔</td><td data-cell="결제 상태"><strong class="paid-status">현금 결제</strong></td><td data-cell="기준">12/3 · 사용자 제공</td></tr>
 </tbody></table></section>
-<section class="budget-notes"><h2>계산 기준</h2><p>분류별 지출은 엔화 결제만 집계하며, 출발 전 원화 예산과 11/30 원화 지출은 별도입니다. 엔화 환산 기준은 100엔당 840원이며, 트래블월렛 추가 충전에는 사용자가 알려준 100엔당 825원을 적용했습니다. 현지 추가 충전 약 60,000엔은 결제일과 정확한 충전액이 미확인입니다. 트래블월렛 마지막 확인 잔액 16,327엔에 점심 스시 결제 약 7,000엔이 반영됐는지 확인되지 않아 현재 잔액으로 단정하지 않습니다. 준페이 점심 약 9,460엔·이자카야 약 9,000엔·점심 스시 약 7,000엔은 추정 지출입니다. 스시는 영수증 수령 후 금액을 보완합니다. 그리즈 호텔 15,724엔은 기존 결제에 영수증 세부 정보를 보강했으며 중복 합산하지 않았습니다. 오타루 오르골당 8,340엔은 카드 종류가 미확인이고, 공항행 JR 8,160엔은 트래블월렛 결제로 확인됐습니다. 카마에이 3건은 트래블월렛 결제로 추정됩니다. 두대불전 입장료 4,000엔은 관광 지출과 트래블월렛 사용액에 포함했습니다. 오르골당 면세 환급 약 560엔은 추정액으로, 실제 수령 전이라 지출·잔액에서 차감하지 않았습니다. 현금 10만 엔과 트래블월렛 충전 약 13만 엔은 지출 합계에 더하지 않습니다.</p></section>
+<section class="budget-notes"><h2>계산 기준</h2><p>분류별 지출은 엔화 결제만 집계하며, 출발 전 원화 예산과 11/30 원화 지출은 별도입니다. 엔화 환산 기준은 100엔당 840원이며, 트래블월렛 추가 충전에는 사용자가 알려준 100엔당 825원을 적용했습니다. 트래블월렛 총 충전 109,500엔을 기준으로 기존 기록 70,000엔을 제외한 현지 추가 충전액 39,500엔을 역산했으며, 정확한 충전일은 미확인입니다. 트래블월렛 잔액은 총 충전액에서 기록된 결제 실적을 뺀 장부상 금액입니다. 마지막 확인 잔액 16,327엔과는 기준 시점 및 누락 거래가 미확인이라 차이가 있습니다. 준페이 점심 약 9,460엔·이자카야 약 9,000엔·점심 스시 약 7,000엔은 추정 지출입니다. 스시는 영수증 수령 후 금액을 보완합니다. 그리즈 호텔 15,724엔은 기존 결제에 영수증 세부 정보를 보강했으며 중복 합산하지 않았습니다. 오타루 오르골당 8,340엔은 카드 종류가 미확인이고, 공항행 JR 8,160엔은 트래블월렛 결제로 확인됐습니다. 카마에이 3건은 트래블월렛 결제로 추정됩니다. 두대불전 입장료 4,000엔은 관광 지출과 트래블월렛 사용액에 포함했습니다. 오르골당 면세 환급 약 560엔은 추정액으로, 실제 수령 전이라 지출·잔액에서 차감하지 않았습니다. 현금 10만 엔과 트래블월렛 충전 109,500엔은 지출 합계에 더하지 않습니다.</p></section>
 </div>
 <section id="budget-receipts" class="budget-panel" aria-labelledby="tab-receipts" hidden>
 <p class="receipts-intro">제공받은 영수증·결제 내역을 실제 결제 정보대로 정리했습니다. 준페이 식사 기록은 추정이며, 오르골당 면세 환급액도 추정입니다. 그리즈 호텔 15,724엔은 기존 기록에 영수증 정보를 보강한 것으로 다시 더하지 않았습니다.</p>
@@ -569,10 +569,10 @@ html:not(.budget-unlocked) body > :not(.budget-gate){display:none!important}
 <h2>트래블월렛 현지 추가 충전</h2>
 <p class="receipt-meta">2026.12.03 기준 · 정확한 충전일 미확인</p>
 <hr class="receipt-rule">
-<div class="receipt-row"><span>추가 충전 · 사용자 제공 추정액</span><b>약 ¥60,000</b></div>
+<div class="receipt-row"><span>추가 충전 · 총액에서 역산</span><b>¥39,500</b></div>
 <div class="receipt-row"><span>적용 환율</span><b>¥100 = ₩825</b></div>
-<div class="receipt-row total"><span>원화 환산액</span><b>약 ₩495,000</b></div>
-<p class="receipt-foot">현재 확인된 잔액 ¥16,327 · 충전액은 지출 합계 제외</p>
+<div class="receipt-row total"><span>원화 환산액</span><b>₩325,875</b></div>
+<p class="receipt-foot">총 충전 109,500엔 − 기존 기록 70,000엔 · 실제 충전일 미확인 · 지출 합계 제외</p>
 </article>
 <article class="receipt-paper" aria-label="라젠트 호텔 트래블월렛 결제 전표">
 <div class="receipt-kicker">SAPPORO · PAYMENT RECORD 13</div>
@@ -663,11 +663,9 @@ const unpricedCount=document.querySelectorAll('[data-currency="JPY"] tr[data-unp
 document.getElementById('cash-balance').textContent=(cashEstimated?'약 ':'')+fmt(cashStart-cashSpent,'JPY');
 document.getElementById('cash-detail').textContent='초기 '+fmt(cashStart,'JPY')+' − 현금 지출 '+(cashEstimated?'약 ':'')+fmt(cashSpent,'JPY');
 const observedWallet=Number(walletCard.dataset.observed||0);
-const previousObservedWallet=Number(walletCard.dataset.previousObserved||0);
-const latestLoaded=Number(walletCard.dataset.latestLoaded||0);
-document.getElementById('wallet-balance').textContent=fmt(observedWallet,'JPY');
-document.getElementById('wallet-detail').textContent='마지막 사용자 확인액 · 점심 스시 결제 반영 전후 시점 미확인';
-document.getElementById('funds-note').textContent='현금 잔액에는 추정 지출이 포함됩니다. '+(otherCardSpent?'카드 종류 미확인 지출 '+fmt(otherCardSpent,'JPY')+'은 트래블월렛에서 제외했습니다. ':'')+'트래블월렛 총 충전 약 '+fmt(walletStart,'JPY')+' − 기록된 결제 약 '+fmt(walletSpent,'JPY')+' = 장부상 약 '+fmt(walletStart-walletSpent,'JPY')+'입니다. 마지막 확인 잔액 '+fmt(observedWallet,'JPY')+'에 점심 스시 결제가 반영됐는지 미확인입니다. '+(previousObservedWallet&&latestLoaded?'이전 확인 잔액 '+fmt(previousObservedWallet,'JPY')+'에서 현지 추가 충전 후 마지막 확인까지 약 '+fmt(previousObservedWallet+latestLoaded-observedWallet,'JPY')+'이 사용된 것으로 추정됩니다. ':'')+(unpricedCount?'금액 미확인 지출 '+unpricedCount+'건은 지출 합계에서 제외했습니다. ':'')+'오르골당 면세 환급 예상액은 실제 수령 전이라 잔액에 반영하지 않았습니다.'+(unknownSpent?' 결제수단 미확인 지출 '+fmt(unknownSpent,'JPY')+'도 잔액에서 제외했습니다.':'');
+document.getElementById('wallet-balance').textContent='약 '+fmt(walletStart-walletSpent,'JPY');
+document.getElementById('wallet-detail').textContent='총 충전 '+fmt(walletStart,'JPY')+' − 기록된 결제 약 '+fmt(walletSpent,'JPY');
+document.getElementById('funds-note').textContent='현금 잔액에는 추정 지출이 포함됩니다. '+(otherCardSpent?'카드 종류 미확인 지출 '+fmt(otherCardSpent,'JPY')+'은 트래블월렛에서 제외했습니다. ':'')+'트래블월렛 마지막 확인 잔액은 '+fmt(observedWallet,'JPY')+'이며, 장부상 잔액과 '+fmt(Math.abs(walletStart-walletSpent-observedWallet),'JPY')+' 차이납니다. 확인 잔액의 시점과 일부 거래 내역이 미확인입니다. '+(unpricedCount?'금액 미확인 지출 '+unpricedCount+'건은 지출 합계에서 제외했습니다. ':'')+'오르골당 면세 환급 예상액은 실제 수령 전이라 잔액에 반영하지 않았습니다.'+(unknownSpent?' 결제수단 미확인 지출 '+fmt(unknownSpent,'JPY')+'도 잔액에서 제외했습니다.':'');
 function showBudgetTab(){
  const receipts=location.hash==='#receipts';
  document.getElementById('budget-overview').hidden=receipts;
